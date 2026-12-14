@@ -29,7 +29,8 @@ const nextConfig: NextConfig = {
       "/centenario/armazenamento.html": "/galerias/chegada-do-yukidaruma",
       "/centenario/expodaruma.html": "/galerias/exposicao-yukidaruma",
       "/grupos/bailekai.html": "/grupos/bailekai",
-      "/grupos/higuma.html": "/grupos/higuma",
+      "/grupos/higuma.html": "/grupos",
+      "/grupos/higuma": "/grupos",
       "/grupos/ishin.html": "/grupos/ishin",
       "/grupos/pag-constru.html": "/grupos",
     };

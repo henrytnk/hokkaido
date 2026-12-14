@@ -172,10 +172,6 @@ $groups = array(
 	), 1 ),
 	$create( 'grupo', 'Escoteiro Hokkaido', 'escoteiro-hokkaido', array( 'descricao' => $soon ), 2 ),
 	$create( 'grupo', 'Hamanasu-kai', 'hamanasu-kai', array( 'descricao' => $soon ), 3 ),
-	$create( 'grupo', 'Higuma-kai', 'higuma', array(
-		'titulo_cartao' => 'Higuma',
-		'descricao'     => '<h2>O que é Higuma?</h2><p>Higuma é uma espécie de urso que habita a ilha de Hokkaido, ao norte do arquipélago japonês. Ele pode ser visto no hall de entrada do Centro de Intercâmbio Brasil-Hokkaido. E assim, o Departamento de Jovens da Associaçao Hokkaido é chamado Higuma-kai.</p><h2>O que sao SEINENS e SEINEN-BU?</h2><p>Seinen e Seinen-bu significam, respectivamente, jovem e departamento de jovens em japonês.<br>No Higuma, os seinens de Hokkaido, realizam eventos como festas típicas da regiao de Hokkaido, bailes, palestras, cursos de karaokê, ikebana, dança, campeonatos(vôlei, etcs) e eventos ligados à cultura japonesa organizados por outras entidades, a fim de promover a uniao e a confraternizaçao de ex-bolsistas, integrantes de grupos de intercâmbio e simpatizantes.</p><h2>Quem sao os SIMPATIZANTES?</h2><p>Sao aquelas pessoas que nao possuem ascendentes de Hokkaido, mas que participam ativamente dos eventos, seja prestigiando as festas, ou ajudando na organizaçao das mesmas.</p><p>Participe você também!<br>O Higuma-kai é aberto à participaçao de<br>Todos, sem nenhuma restriçao.</p><p>Nossa lista de emails é acessivel através do site http://br.groups.yahoo.com/group/higuma-list/</p><p>Nossa comunidade no Orkut</p><p>Última Atualização ( 08 de September de 2008 )</p>',
-	), 4 ),
 	$create( 'grupo', 'Hokkaido Karaokê Marimo', 'karaoke-marimo', array( 'descricao' => $soon ), 5 ),
 	$create( 'grupo', 'Ishin Yosakoi Soran', 'ishin', array(
 		'titulo_cartao' => 'IshinYosakoi Soran',
@@ -185,8 +181,8 @@ $groups = array(
 	), 6 ),
 );
 
-/* ---------- Seinenkai: text from instagram.com/seinen_hokkaido, photos from there and from the group's own files ---------- */
-$seinen_photos = $album( 'grupos/seinenkai', 'Seinenkai' );
+/* ---------- Shimaenaga Seinen: text from instagram.com/seinen_hokkaido, photos from there and from the group's own files ---------- */
+$seinen_photos = $album( 'grupos/seinenkai', 'Shimaenaga Seinen' );
 update_post_meta( $seinen_photos[0], '_wp_attachment_image_alt', 'Três shimaenagas em um galho com neve' );
 $seinen_events = array();
 foreach ( array(
@@ -213,13 +209,13 @@ $seinen_events[3]['texto'] = '<h3>Pedra Grande Atibaia</h3>'
 	. '<p>Chegando no topo, fizemos um motiyori delicioso para repor nossas energias enquanto apreciávamos a vista.</p>'
 	. '<p>Foi um dia muito divertido de integração, e já estamos ansiosos para a próxima trilha!</p>'
 	. '<p>Um agradecimento especial ao Yuji, Nei, Ume, Renata e Yumi pela organização!</p>';
-$seinen_board = $album( 'grupos/seinenkai-diretoria', 'Diretoria do Seinenkai' );
+$seinen_board = $album( 'grupos/seinenkai-diretoria', 'Diretoria do Shimaenaga Seinen' );
 foreach ( array( 'Renata', 'Yuji', 'Miho', 'Umê', 'Yumi', 'Thaís', 'Karen', 'Stella', 'Thaís Tiemi', 'Nei' ) as $i => $person ) {
 	wp_update_post( array( 'ID' => $seinen_board[ $i ], 'post_title' => $person, 'post_excerpt' => $person ) );
 	update_post_meta( $seinen_board[ $i ], '_wp_attachment_image_alt', $person );
 }
 $instagram = 'https://www.instagram.com/seinen_hokkaido/';
-$seinenkai = $create( 'grupo', 'Seinenkai', 'seinenkai', array(
+$seinenkai = $create( 'grupo', 'Shimaenaga Seinen', 'seinenkai', array(
 	'titulo_ja' => 'ブラジル北海道協会青年部',
 	'resumo'    => 'Shimaenaga • Hokkaido Seinen',
 	'local'     => 'Rua Joaquim Távora, 605 - Vila Mariana - São Paulo / SP',
@@ -230,16 +226,16 @@ $seinenkai = $create( 'grupo', 'Seinenkai', 'seinenkai', array(
 	'eventos'   => $seinen_events,
 	'descricao' => '<h2>Oi, nós somos o Shimaenaga Seinen!</h2>'
 		. '<p>O Seinen Hokkaido nasceu em 2026 de uma vontade bem simples: reunir jovens que têm ligação com Hokkaido e querer estar mais perto da Associação Hokkaido.</p>'
-		. '<p>A Associação já teve um seinen, o <a href="/grupos/higuma">Higuma</a>, que com o tempo virou um departamento de voluntários. O Shimaenaga chegou para ocupar esse espaço de novo e garantir que a próxima geração continue fazendo parte dessa história.</p>'
+		. '<p>A Associação já teve um seinen, o Higuma, que com o tempo virou um departamento de voluntários. O Shimaenaga chegou para ocupar esse espaço de novo e garantir que a próxima geração continue fazendo parte dessa história.</p>'
 		. '<p>O nome vem daquele passarinho fofo que só existe em Hokkaido, a "fada da neve".</p>'
 		. '<p>Aqui o principal é estar junto. Se você quer conhecer a turma, saber mais ou fazer parte, manda uma <a href="' . $instagram . '">DM</a> pra gente.</p>'
 		. '<p>はじめまして！</p>'
 		. '<h2>Diretoria 2026-2027</h2>'
 		. '<ul><li>Liderança: Renata (diretora) e Yuji (vice-diretor)</li><li>Pessoas/RH: Miho e Umê</li><li>Marketing: Yumi e Thaís</li><li>Projetos: Karen, Stella e Thaís Tiemi</li><li>Tesouraria: Nei</li></ul>'
 		. '[gallery ids="' . implode( ',', $seinen_board ) . '" columns="5" size="medium" link="none"]',
-), 7 );
-/* ---------- End of Seinenkai ---------- */
-$groups[] = $seinenkai;
+) );
+/* ---------- End of Shimaenaga Seinen ---------- */
+array_unshift( $groups, $seinenkai );
 
 /* ---------- Photo albums ---------- */
 $ceremony = $album( 'solenidade', 'Centenário da Imigração Hokkaido e 80 Anos da Associação' );
@@ -347,7 +343,6 @@ foreach ( array(
 	array( 'grupo', 'bailekai', 'bailekai', 'Dois grous-da-manchúria dançando', '#F4F3F6', 'neve' ),
 	array( 'grupo', 'escoteiro-hokkaido', 'escoteiro', 'Barraca, fogueira e raposa entre pinheiros com neve', '#F1F4F1', 'luzes' ),
 	array( 'grupo', 'hamanasu-kai', 'hamanasu', 'Ramo de hamanasu, a rosa de Hokkaido', '#FDF2F5', 'petalas' ),
-	array( 'grupo', 'higuma', 'higuma', 'Ursos-pardos na neve, um deles com um salmão', '#EDF4F8', 'neve' ),
 	array( 'grupo', 'karaoke-marimo', 'marimo', 'Marimos cantando ao microfone', '#E9F5F3', 'bolhas' ),
 	array( 'grupo', 'ishin', 'ishin', 'Onda do mar e um par de narukos', '#EDF5FA', 'bolhas' ),
 	array( 'evento', '32-festival-de-hokkaido', 'festival', 'Barraca de festival e lanternas japonesas', '#FCF4E8', 'luzes' ),

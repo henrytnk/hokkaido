@@ -66,6 +66,75 @@
             "placeholder": ""
         },
         {
+            "key": "field_5e1c0a7d3b906",
+            "label": "Imagem do topo",
+            "name": "capa",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Opcional. Desenho ou foto larga, ao lado do nome do grupo. As bordas somem na cor de fundo.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp,avif,gif",
+            "allow_in_bindings": false,
+            "min_width": 0,
+            "min_height": 0,
+            "min_size": 0,
+            "max_width": 0,
+            "max_height": 0,
+            "max_size": 0
+        },
+        {
+            "key": "field_5e1c0a7d3b907",
+            "label": "Cor de fundo do topo",
+            "name": "capa_cor",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Use uma cor clara, parecida com o fundo da imagem.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string",
+            "allow_in_bindings": false,
+            "custom_palette_source": "",
+            "palette_colors": "",
+            "show_color_wheel": true
+        },
+        {
+            "key": "field_5e1c0a7d3b908",
+            "label": "Neve caindo",
+            "name": "capa_neve",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "ui": 1,
+            "message": "",
+            "allow_in_bindings": false,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
             "key": "field_27630c759e11e",
             "label": "Dias e horários",
             "name": "encontros",
@@ -386,5 +455,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1797213833
+    "modified": 1797214052
 }

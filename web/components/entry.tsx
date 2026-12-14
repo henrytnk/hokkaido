@@ -1,14 +1,17 @@
 import { contactHref, hasLink } from "@/lib/format";
 import type { AlbumEntry, Entry, EventEntry, GroupEntry, Options, PageEntry, PaperEntry } from "@/lib/types";
+import { Banner } from "./banner";
 import { Gallery } from "./gallery";
 import { HeadingText } from "./heading-text";
 import { Link, solidButton } from "./link";
 import { Photo } from "./photo";
 import { Prose, Sections } from "./sections";
 
-function Title({ title, ja, intro }: { title: string; ja?: string; intro?: string }) {
+type TitleText = { title: string; ja?: string; intro?: string };
+
+function TitleText({ title, ja, intro }: TitleText) {
   return (
-    <header className="wrap pt-20 pb-14 md:pt-36 md:pb-20">
+    <>
       <h1 data-intro className="max-w-[24ch] text-display break-words">
         <HeadingText>{title}</HeadingText>
       </h1>
@@ -22,9 +25,15 @@ function Title({ title, ja, intro }: { title: string; ja?: string; intro?: strin
           {intro}
         </p>
       )}
-    </header>
+    </>
   );
 }
+
+const Title = (text: TitleText) => (
+  <header className="wrap pt-20 pb-14 md:pt-36 md:pb-20">
+    <TitleText {...text} />
+  </header>
+);
 
 function Facts({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
@@ -41,9 +50,17 @@ function Facts({ rows }: { rows: [string, React.ReactNode][] }) {
   );
 }
 
-const Body = ({ children, aside }: { children: React.ReactNode; aside: React.ReactNode }) => (
+const Body = ({
+  children,
+  aside,
+  line = true,
+}: {
+  children: React.ReactNode;
+  aside: React.ReactNode;
+  line?: boolean;
+}) => (
   <div className="wrap">
-    <div className="grid gap-x-10 gap-y-12 border-t border-line py-14 md:py-24 lg:grid-cols-12">
+    <div className={`grid gap-x-10 gap-y-12 ${line ? "border-t border-line" : ""} py-14 md:py-24 lg:grid-cols-12`}>
       {aside && <aside className="lg:col-span-4">{aside}</aside>}
       <div className="max-w-2xl min-w-0 space-y-14 lg:col-span-8 lg:col-start-5">{children}</div>
     </div>
@@ -124,11 +141,19 @@ function Group({ e }: { e: GroupEntry }) {
       ];
     }),
   ];
+  const text = { title: e.title, ja: f.titulo_ja, intro: f.resumo };
   const aside = photos.length > 0 || facts.some(([, value]) => value);
   return (
     <>
-      <Title title={e.title} ja={f.titulo_ja} intro={f.resumo} />
+      {f.capa ? (
+        <Banner img={f.capa} color={f.capa_cor} snow={f.capa_neve}>
+          <TitleText {...text} />
+        </Banner>
+      ) : (
+        <Title {...text} />
+      )}
       <Body
+        line={!f.capa}
         aside={
           aside && (
             <div className="space-y-10 lg:sticky lg:top-28">

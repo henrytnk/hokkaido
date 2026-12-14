@@ -179,6 +179,9 @@ export type GroupEntry = EntryBase & {
   fields: {
     titulo_ja?: string;
     resumo?: string;
+    capa?: Img | false | null;
+    capa_cor?: string;
+    capa_neve?: boolean;
     encontros?: string;
     local?: string;
     descricao?: string;

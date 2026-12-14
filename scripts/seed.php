@@ -224,7 +224,9 @@ $seinenkai = $create( 'grupo', 'Seinenkai', 'seinenkai', array(
 	'resumo'    => 'Shimaenaga • Hokkaido Seinen',
 	'local'     => 'Rua Joaquim Távora, 605 - Vila Mariana - São Paulo / SP',
 	'contatos'  => array( array( 'nome' => 'Instagram', 'valor' => $instagram ) ),
-	'fotos'     => $seinen_photos,
+	'capa'      => $seinen_photos[0],
+	'capa_cor'  => '#EFF8FF',
+	'capa_neve' => 1,
 	'eventos'   => $seinen_events,
 	'descricao' => '<h2>Oi, nós somos o Shimaenaga Seinen!</h2>'
 		. '<p>O Seinen Hokkaido nasceu em 2026 de uma vontade bem simples: reunir jovens que têm ligação com Hokkaido e querer estar mais perto da Associação Hokkaido.</p>'

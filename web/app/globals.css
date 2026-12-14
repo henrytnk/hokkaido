@@ -77,6 +77,47 @@
   @apply font-ja;
 }
 
+/* A picture that fades into the color behind it */
+@utility soft-edges {
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 22%, #000 88%, transparent 97%);
+  mask-composite: intersect;
+}
+
+/* Light snow. Each flake rides a line as tall as the area, so it only ever moves by transform. */
+.snow i {
+  position: absolute;
+  inset-block: 0;
+  width: var(--size);
+  animation: snow linear infinite;
+  will-change: transform;
+}
+.snow i::before {
+  content: "";
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 5px color-mix(in oklab, var(--site-dark) 22%, transparent);
+}
+@keyframes snow {
+  from {
+    transform: translate3d(0, -4%, 0);
+  }
+  50% {
+    transform: translate3d(var(--sway), 49%, 0);
+  }
+  to {
+    transform: translate3d(0, 102%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
+
 /* Text written in the WordPress editor */
 @utility rich {
   overflow-wrap: anywhere;

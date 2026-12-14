@@ -127,8 +127,8 @@ update_option( 'blogdescription', '' );
 
 /* ---------- Images ---------- */
 $building = $image( 'geral/sede-fachada.jpg', 'Prédio de tijolos do Centro de Intercâmbio Brasil-Hokkaido' );
-$city     = $image( 'geral/hakodate.jpg', 'Vista aérea de uma cidade de Hokkaido à beira-mar, ao anoitecer' );
-$door     = $image( 'geral/sede-entrada.jpg', 'Entrada da Associação Hokkaido' );
+$city     = $image( 'geral/hakodate-noite.jpg', 'Vista aérea de uma cidade de Hokkaido à beira-mar, ao anoitecer' );
+$door     = $image( 'grupos/seinenkai-eventos/11-hokkaido-matsuri/05.jpg', 'Grupo de jovens na entrada da Associação Hokkaido' );
 $festa    = $image( 'eventos/32-festival-hokkaido.jpg', 'Cartaz do 32º Festival de Hokkaido' );
 $games    = $image( 'eventos/tarde-board-games.jpg', 'Cartaz da Tarde de Board Games' );
 $ishin_d  = $image( 'grupos/ishin-danca.jpg', 'Ishin Yosakoi Soran, 10 anos em 2013' );

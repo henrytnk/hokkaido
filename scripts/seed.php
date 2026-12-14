@@ -1,0 +1,304 @@
+<?php
+/*
+ * Loads the starting content. Run once on a fresh install:
+ *   cd cms && wp eval-file ../scripts/seed.php
+ * It stops if the content is already there, so it never overwrites edits.
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+if ( ! function_exists( 'update_field' ) || ! function_exists( 'hokkaido_content_types' ) ) {
+	WP_CLI::error( 'Ative o Hokkaido Core e o ACF (ou Secure Custom Fields) primeiro.' );
+}
+if ( get_page_by_path( 'inicio' ) ) {
+	WP_CLI::error( 'O conteúdo inicial já existe.' );
+}
+wp_set_current_user( (int) get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0] );
+require_once ABSPATH . 'wp-admin/includes/image.php';
+
+$root = dirname( __DIR__ ) . '/content';
+
+// Make the field groups editable in wp-admin (ACF > Grupos de campos).
+foreach ( glob( HOKKAIDO_DIR . 'acf-json/group_*.json' ) as $file ) {
+	$group = json_decode( file_get_contents( $file ), true );
+	$db    = acf_get_field_group_post( $group['key'] );
+	if ( ! $db ) {
+		acf_import_field_group( $group );
+	}
+}
+
+$image = function ( string $path, string $alt ) use ( $root ): int {
+	$upload = wp_upload_bits( basename( $path ), null, file_get_contents( "$root/images/$path" ) );
+	if ( $upload['error'] ) {
+		WP_CLI::error( $upload['error'] );
+	}
+	$id = wp_insert_attachment(
+		array(
+			'post_mime_type' => 'image/jpeg',
+			'post_title'     => $alt,
+			'post_status'    => 'inherit',
+		),
+		$upload['file']
+	);
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $upload['file'] ) );
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	return $id;
+};
+$album = fn( string $dir, string $alt ) => array_map(
+	fn( $file, $i ) => $image( "$dir/" . basename( $file ), "$alt, foto " . ( $i + 1 ) ),
+	$files = glob( "$root/images/$dir/*.jpg" ),
+	array_keys( $files )
+);
+$create = function ( string $type, string $title, string $slug, array $fields, int $order = 0, string $status = 'publish' ): int {
+	$id = wp_insert_post(
+		array(
+			'post_type'   => $type,
+			'post_title'  => $title,
+			'post_name'   => $slug,
+			'post_status' => $status,
+			'menu_order'  => $order,
+		),
+		true
+	);
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::error( $id );
+	}
+	$keys = array();
+	foreach ( acf_get_field_groups( array( 'post_id' => $id, 'post_type' => $type ) ) as $group ) {
+		foreach ( acf_get_fields( $group ) as $field ) {
+			if ( $field['name'] ) {
+				$keys[ $field['name'] ] = $field['key'];
+			}
+		}
+	}
+	foreach ( $fields as $name => $value ) {
+		update_field( $keys[ $name ], $value, $id );
+	}
+	WP_CLI::log( "$type: $title" );
+	return $id;
+};
+$link = fn( string $title, string $url ) => array(
+	'title'  => $title,
+	'url'    => str_starts_with( $url, 'http' ) ? $url : home_url( $url ),
+	'target' => '',
+);
+
+/* ---------- Site options ---------- */
+// Every text below is copied word for word from the previous website, spelling included.
+$assoc    = 'Associação Hokkaido de Cultura e Assistência';
+$facebook = 'https://www.facebook.com/hokkaido.br';
+$options  = array(
+	'nome'          => $assoc,
+	'nome_curto'    => 'Associação Hokkaido',
+	'endereco'      => 'Rua Joaquim Távora, 605',
+	'bairro'        => 'Vila Mariana',
+	'cidade'        => 'São Paulo - SP',
+	'cep'           => '04015-001',
+	'telefone'      => '11 - 5084-6422',
+	'email'         => 'hokkaido.org.sp@gmail.com',
+	'redes'         => array( array( 'rede' => 'facebook', 'url' => $facebook ) ),
+	'cor_indigo'    => '#14284B',
+	'cor_vermelho'  => '#C8202F',
+	'cor_neve'      => '#FFFFFF',
+	'cor_gelo'      => '#F5F6F7',
+	'cor_tinta'     => '#14171C',
+	'fonte_titulos' => 'gothic',
+	'aviso_ativo'   => 0,
+	'rodape_link'   => $link( 'Acesse nosso Facebook', $facebook ),
+	'rodape_itens'  => array(
+		array( 'rotulo' => 'Local:', 'texto' => 'Rua Joaquim Távora, 605 - São Paulo - SP', 'url' => '' ),
+		array( 'rotulo' => 'E-mail:', 'texto' => 'hokkaido.org.sp@gmail.com', 'url' => 'hokkaido.org.sp@gmail.com' ),
+		array( 'rotulo' => 'Facebook:', 'texto' => 'https://pt-br.facebook.com', 'url' => $facebook ),
+		array( 'rotulo' => 'Telefone:', 'texto' => '5084-6422', 'url' => '5084-6422' ),
+	),
+	'rodape_mapa'   => 1,
+	'form_destino'  => 'hokkaido.org.sp@gmail.com',
+	'seo_padrao'    => $assoc,
+);
+$site_keys = array();
+foreach ( acf_get_fields( 'group_' . substr( md5( 'hokkaido:site' ), 0, 13 ) ) as $field ) {
+	$site_keys[ $field['name'] ] = $field['key'];
+}
+foreach ( $options as $name => $value ) {
+	update_field( $site_keys[ $name ], $value, 'option' );
+}
+update_option( 'blogname', $options['nome_curto'] );
+update_option( 'blogdescription', '' );
+
+/* ---------- Images ---------- */
+$building = $image( 'geral/sede-fachada.jpg', 'Prédio de tijolos do Centro de Intercâmbio Brasil-Hokkaido' );
+$city     = $image( 'geral/hakodate.jpg', 'Vista aérea de uma cidade de Hokkaido à beira-mar, ao anoitecer' );
+$door     = $image( 'geral/sede-entrada.jpg', 'Entrada da Associação Hokkaido' );
+$festa    = $image( 'eventos/32-festival-hokkaido.jpg', 'Cartaz do 32º Festival de Hokkaido' );
+$games    = $image( 'eventos/tarde-board-games.jpg', 'Cartaz da Tarde de Board Games' );
+$ishin_d  = $image( 'grupos/ishin-danca.jpg', 'Ishin Yosakoi Soran, 10 anos em 2013' );
+$ishin_g  = $image( 'grupos/ishin-grupo.jpg', 'Integrantes do grupo Ishin em pose de dança' );
+wp_update_post( array( 'ID' => $city, 'post_excerpt' => '日本北海道 Província de Hokkaido - Japão' ) );
+wp_update_post( array( 'ID' => $door, 'post_excerpt' => 'Associação Hokkaido - Brasil' ) );
+
+/* ---------- Events ---------- */
+$id = $create( 'evento', '32º FESTIVAL DE HOKKAIDO', '32-festival-de-hokkaido', array(
+	'titulo_ja'   => '第32回北海道祭り',
+	'data_inicio' => '20260531',
+	'hora_inicio' => '11:00:00',
+	'hora_fim'    => '15:00:00',
+	'local'       => $assoc . ', Rua Joaquim Távora, 605 - Vila Mariana',
+	'resumo'      => "31 de maio de 2026\n2026年5月31日",
+	'descricao'   => '<p><strong>ENTRADA FRANCA</strong></p><p>HORÁRIO:<br>Das 11h00 às 15h00</p><p>LOCAL:<br>Associação Hokkaido de Cultura e Assistência<br>Rua Joaquim Távora, 605 – Vila Mariana<br>(Próximo ao Metrô Ana Rosa)</p><p>E MAIS...</p><p>- Churrasco<br>- Bingo Beneficente<br>- Atrações</p><p>*Imagens meramente ilustrativas</p>',
+	'destaques'   => array(
+		array( 'nome' => 'Lula na brasa', 'nome_ja' => '焼きイカ' ),
+		array( 'nome' => 'Vieira na brasa', 'nome_ja' => '焼きホタテ' ),
+		array( 'nome' => 'Choux Cream de Melão', 'nome_ja' => 'メロンシュークリーム' ),
+		array( 'nome' => 'Bowl de Porco Grelhado', 'nome_ja' => '豚丼　ぶたどん' ),
+	),
+) );
+set_post_thumbnail( $id, $festa );
+$id = $create( 'evento', 'TARDE DE BOARD GAMES', 'tarde-de-board-games-2', array(
+	'data_inicio' => '20260421',
+	'hora_inicio' => '13:30:00',
+	'hora_fim'    => '17:30:00',
+	'local'       => $assoc . ', Rua Joaquim Távora, 605 - Vila Mariana',
+	'resumo'      => "21 DE ABRIL\n13H30 ÀS 17H30",
+	'descricao'   => '<p>E VEM AÍ A 2ª EDIÇÃO DA NOSSA TARDE DE BOARD GAMES</p><p>TRAGA OS SEUS JOGOS FAVORITOS<br>TEREMOS COMES E BEBES</p><p>TAXA: <strong>25 REAIS</strong><br>(PAGAMENTO ATÉ DIA 17/04)</p><p>ISENÇÃO ATÉ 9 ANOS</p><p>PIX: fabiotagini@gmail.com</p><p>ASSOCIAÇÃO HOKKAIDO DE CULTURA E ASSISTÊNCIA<br>RUA JOAQUIM TÁVORA, 605 - VILA MARIANA, SÃO PAULO, SP</p>',
+) );
+set_post_thumbnail( $id, $games );
+
+/* ---------- Groups, in the order of the old menu ---------- */
+$soon   = '<p>Ops! Página em construção. Desculpe o transtorno.</p>';
+$groups = array(
+	$create( 'grupo', '«Bailekai do Hokkaido»', 'bailekai', array(
+		'titulo_cartao' => 'Bailekai',
+		'descricao'     => '<p>A Associação Hokkaido promove todos os meses o seu baile. Os bailes sempre acontecem aos sábados, das 18:00 hs às 23:00 hs. As datas dos bailes serão publicadas neste site, como também no site do Bailekai: <a href="https://www.bailekai.com.br/">www.bailekai.com.br</a></p><h2>Informações e reservas:</h2><p>Marina Suenaga: <a href="https://wa.me/5511998705403">99870-5403</a> (WhatsApp)<br>Nancy Yamashita: <a href="tel:+551155232254">5523-2254</a> (após 19:00 hs)<br>Hokkaido: <a href="tel:+551150846422">5084-6422</a></p><p>Google: digite bailekai</p><p>Fan Page Curtir: Bailekai</p>',
+	), 1 ),
+	$create( 'grupo', 'Escoteiro Hokkaido', 'escoteiro-hokkaido', array( 'descricao' => $soon ), 2 ),
+	$create( 'grupo', 'Hamanasu-kai', 'hamanasu-kai', array( 'descricao' => $soon ), 3 ),
+	$create( 'grupo', 'Higuma-kai', 'higuma', array(
+		'titulo_cartao' => 'Higuma',
+		'descricao'     => '<h2>O que é Higuma?</h2><p>Higuma é uma espécie de urso que habita a ilha de Hokkaido, ao norte do arquipélago japonês. Ele pode ser visto no hall de entrada do Centro de Intercâmbio Brasil-Hokkaido. E assim, o Departamento de Jovens da Associaçao Hokkaido é chamado Higuma-kai.</p><h2>O que sao SEINENS e SEINEN-BU?</h2><p>Seinen e Seinen-bu significam, respectivamente, jovem e departamento de jovens em japonês.<br>No Higuma, os seinens de Hokkaido, realizam eventos como festas típicas da regiao de Hokkaido, bailes, palestras, cursos de karaokê, ikebana, dança, campeonatos(vôlei, etcs) e eventos ligados à cultura japonesa organizados por outras entidades, a fim de promover a uniao e a confraternizaçao de ex-bolsistas, integrantes de grupos de intercâmbio e simpatizantes.</p><h2>Quem sao os SIMPATIZANTES?</h2><p>Sao aquelas pessoas que nao possuem ascendentes de Hokkaido, mas que participam ativamente dos eventos, seja prestigiando as festas, ou ajudando na organizaçao das mesmas.</p><p>Participe você também!<br>O Higuma-kai é aberto à participaçao de<br>Todos, sem nenhuma restriçao.</p><p>Nossa lista de emails é acessivel através do site http://br.groups.yahoo.com/group/higuma-list/</p><p>Nossa comunidade no Orkut</p><p>Última Atualização ( 08 de September de 2008 )</p>',
+	), 4 ),
+	$create( 'grupo', 'Hokkaido Karaokê Marimo', 'karaoke-marimo', array( 'descricao' => $soon ), 5 ),
+	$create( 'grupo', 'Ishin Yosakoi Soran', 'ishin', array(
+		'titulo_cartao' => 'IshinYosakoi Soran',
+		'resumo'        => 'Por Ishin',
+		'descricao'     => '<h2>O que é Yosakoi Soran?</h2><p>O Yosakoi Soran pode apresentar arranjos livres, mas precisa ser baseada em uma melodia específica. A música pode ser de qualquer tipo: pop, dance, rock, samba, etc.Yosakoi significa "Yoru ni koi" (venha de noite). É uma dança tradicional da província de Kochi, muito animada e empolgante. Em 1992, um grupo de universitários ficou tão impressionado com a dança que acabou levando essa tradição para Hokkaido. Ali, eles misturaram o Yosakoi com o Soran-bushi, uma dança que simboliza os costumes dos pescadores. Todo esse trabalho rendeu frutos: hoje, o Festival de Yosakoi Soran é o principal evento de verão de Hokkaido, reunindo 330 equipes com mais de 44 mil dançarinos na capital Sapporo! Em 2003, ocorreu o 1o. Festival de Yosakoi Soran no Brasil, contando com a participação de 12 grupos.</p><h3>O Naruko</h3><p>Uma das características mais comuns da dança é o uso de um "chocalho" de madeira chamado Naruko</p><h3>Coreografia e Vestimentas</h3><p>Cada grupo elabora sua coreografia e vestimentas de forma criativa. Muitos utilizam-se dos famosos trajes japoneses, os "happis".</p><p>Site da Associação Yosakoi Soran do Brasil: www.yosakoisoran.org.br</p><h2>Sobre o grupo Ishin</h2><p>Ishin significa "um só coração". O grupo Ishin é composto, desde 2002, por jovens de diversas entidades de São Paulo, mas que incorporam este espírito tendo um objetivo comum: compartilhar a arte e a cultura japonesa por meio do Yosakoi Soran.</p><p>Para tanto o grupo preza por elementos tradicionais de Yosakoi Soran, sempre acompanhado de movimentos firmes e ritmos vibrantes. E com mais de cinqüenta apresentações, vem conseguindo sempre com muita alegria, fortalecer os laços de amizade e aproximar os jovens à cultura japonesa.</p><h3>==== Treinos 2009 ====</h3><p>Detalhes:<br>Horários:<br>Sextas - 19h às 22h (no Hokkaido)<br>Sábados - 14h às 18h (confirmar local por email)</p><p>Locais de ensaio:<br>Centro de Intercâmbio Brasil - Hokkaido:<br>R. Joaquim Távora, 605 -Vila Mariana<br>São Paulo - prox Metro Ana Rosa</p><p>BUNKYO: Sociedade Brasileira de Cultura Japonesa e de Assistência Social:<br>Rua São Joaquim, 381 - Liberdade<br>São Paulo - Prox Metro São Joaquim</p><p>Contato: <a href="mailto:grupo.ishin@gmail.com">grupo.ishin@gmail.com</a><br>ps: Antes de ir conhecer o grupo no treino, entre em contato por email. As vezes o local e horário do treino são alterados devido a apresentações.</p><p>Blog: <a href="https://grupoishin.wordpress.com/">http://grupoishin.wordpress.com/</a></p><p>Comunidade no Orkut</p>',
+		'fotos'         => array( $ishin_d, $ishin_g ),
+	), 6 ),
+);
+
+/* ---------- Photo albums ---------- */
+$ceremony = $album( 'solenidade', 'Centenário da Imigração Hokkaido e 80 Anos da Associação' );
+$arrival  = $album( 'yukidaruma-chegada', 'Armazenamento do Yukidaruma' );
+$expo     = $album( 'yukidaruma-exposicao', 'Exposição Yukidaruma' );
+$albums   = array(
+	$create( 'galeria', 'Centenário da Imigração Hokkaido e 80 Anos da Associação', 'centenario-e-80-anos', array(
+		'titulo_cartao' => 'Centenario da Imigração e 80 anos da Associação Hokkaido',
+		'fotos'         => $ceremony,
+	), 1 ),
+	$create( 'galeria', 'Armazenamento do Yukidaruma - Boneco de Neve da Província de Hokkaido - 2019', 'chegada-do-yukidaruma', array(
+		'titulo_cartao' => 'Armazenamento Yukidaruma 2019',
+		'fotos'         => $arrival,
+	), 2 ),
+	$create( 'galeria', 'Exposição Yukidaruma - 2019', 'exposicao-yukidaruma', array(
+		'titulo_cartao' => 'Exposição Yukidaruma 2019',
+		'fotos'         => $expo,
+	), 3 ),
+);
+set_post_thumbnail( $albums[0], $ceremony[0] );
+set_post_thumbnail( $albums[1], $arrival[0] );
+set_post_thumbnail( $albums[2], $expo[0] );
+
+/* ---------- Newsletter: hidden on the old site, so it starts as a draft ---------- */
+$create( 'jornal', 'Geppo nº 350 - junho de 2020', 'geppo-350', array(
+	'numero'  => '350',
+	'mes'     => 'Junho de 2020',
+	'paginas' => $album( 'jornal-350', 'Geppo nº 350' ),
+), 0, 'draft' );
+
+/* ---------- Pages ---------- */
+$menu_century = 'Centenario da Imigração e 80 anos de Associação';
+$home = $create( 'page', 'Home', 'inicio', array(
+	'mostrar_cabecalho' => 0,
+	'secoes'            => array(
+		array(
+			'acf_fc_layout'  => 'hero',
+			'titulo'         => $assoc,
+			'ja'             => '日本北海道',
+			'mostrar_evento' => 1,
+			'botoes'         => array( array( 'link' => $link( 'Acesse nosso Facebook', $facebook ), 'estilo' => 'contorno' ) ),
+		),
+		array(
+			'acf_fc_layout' => 'fotos',
+			'fotos'         => array( $city, $door ),
+			'formato'       => 'legenda',
+			'link'          => $link( 'Centenário da Imigração e 80 anos da Associação Hokkaido', '/centenario/' ),
+			'fundo'         => 'neve',
+		),
+		array( 'acf_fc_layout' => 'eventos', 'titulo' => 'Eventos', 'fundo' => 'neve', 'modo' => 'todos' ),
+		array( 'acf_fc_layout' => 'grupos', 'titulo' => 'Grupos Hokkaido', 'fundo' => 'neve' ),
+	),
+) );
+update_option( 'show_on_front', 'page' );
+update_option( 'page_on_front', $home );
+
+$groups_page = $create( 'page', 'Grupos Hokkaido', 'grupos', array(
+	'mostrar_cabecalho' => 1,
+	'secoes'            => array( array( 'acf_fc_layout' => 'grupos', 'fundo' => 'neve' ) ),
+) );
+$ships   = array( array( '31º', '8', 'Tosa-Maru' ), array( '32º', '19', 'Kawachi-Maru' ), array( '33º', '1', 'Tosa-Maru' ), array( '34º', '4', 'Panamá-Maru' ), array( '35º', 'O', 'Kawachi-Maru' ), array( '36º', '14', 'Tacoma-Maru' ), array( '37º', 'O', 'Seatie-Maru' ), array( '38º', 'O', 'Chicago-Maru' ), array( '39º', '28', 'Kagawa-Maru' ), array( '40º', 'O', 'Chicago-Maru' ), array( '41º', 'O', 'Kagawa-Maru' ), array( '42º', 'O', 'México-Maru' ) );
+$history = $create( 'page', 'Motivos da Imigração Japonesa, enfocando a população de Hokkaido no Brasil', 'historia', array(
+	'mostrar_cabecalho' => 1,
+	'secoes'            => array(
+		array( 'acf_fc_layout' => 'texto', 'fundo' => 'neve', 'conteudo' => file_get_contents( "$root/texts/historia-imigracao.html" ) ),
+		array(
+			'acf_fc_layout' => 'tabela',
+			'fundo'         => 'neve',
+			'colunas'       => array( array( 'nome' => 'Levas entre 1920/1923' ), array( 'nome' => 'Número de imigrantes de Hokkaido' ), array( 'nome' => 'Navio' ) ),
+			'linhas'        => array_map( fn( $s ) => array( 'c1' => $s[0], 'c2' => $s[1], 'c3' => $s[2] ), $ships ),
+			'rodape'        => 'TOTAL 74',
+		),
+		array( 'acf_fc_layout' => 'texto', 'titulo' => 'Um breve histórico do Japão...', 'fundo' => 'neve', 'conteudo' => file_get_contents( "$root/texts/historia-japao.html" ) ),
+		array( 'acf_fc_layout' => 'texto', 'titulo' => 'Bibliografia:', 'fundo' => 'neve', 'conteudo' => '<p>BATH, S. Japão : Ontem e Hoje São Paulo, ed. Ática, 1993</p><p>KUNIYOSHI, C. Imagens do Japão: Uma utopia dos viajantes São Paulo, Estação Liberdade / FAPESP , 1998</p><p>PANIKKAR, K.M. A Dominação Ocidental na Ásia : Do século XV até nossos dias Rio de Janeiro, Paz e Terra, 1977</p><p>YAMASHIRO, J. História da Cultura Japonesa São Paulo, IBRASA, 1986</p><p>Japão : Passado e Presente<br>São Paulo, Aliança Cultural Brasil-Japão, 1997.</p><p>Texto: Grupo Japoeste<br>Última Atualização ( 05 de September de 2008 )</p>' ),
+	),
+	'seo_titulo'        => 'História da Imigração Japonesa no Brasil',
+) );
+$century = $create( 'page', 'CENTENARIO DA IMIGRAÇÃO DE HOKKAIDO E 80 ANOS DE ASSOCIAÇÃO', 'centenario', array(
+	'mostrar_cabecalho' => 1,
+	'secoes'            => array( array( 'acf_fc_layout' => 'galerias', 'fundo' => 'neve' ) ),
+	'seo_titulo'        => $menu_century,
+) );
+$contact = $create( 'page', 'Contato', 'contato', array(
+	'mostrar_cabecalho' => 1,
+	'secoes'            => array(
+		array(
+			'acf_fc_layout' => 'texto_imagem',
+			'titulo'        => 'Endereço',
+			'conteudo'      => '<p>Rua Joaquim Távora, 605<br>Vila Mariana<br>CEP: 04015-001<br>São Paulo - SP BRASIL<br>Fone: <a href="tel:+551150846422">11 - 5084-6422</a></p><p>Facebook: <a href="' . $facebook . '">https://pt-br.facebook.com</a><br>E-mail: <a href="mailto:hokkaido.org.sp@gmail.com">hokkaido.org.sp@gmail.com</a></p>',
+			'imagens'       => array( $building ),
+			'lado'          => 'direita',
+			'fundo'         => 'neve',
+		),
+	),
+) );
+
+/* ---------- Menus ---------- */
+$add = fn( int $menu, int $object, string $title, int $parent = 0 ) => wp_update_nav_menu_item( $menu, 0, array(
+	'menu-item-object-id' => $object,
+	'menu-item-object'    => get_post_type( $object ),
+	'menu-item-type'      => 'post_type',
+	'menu-item-title'     => $title,
+	'menu-item-parent-id' => $parent,
+	'menu-item-status'    => 'publish',
+) );
+$main = wp_create_nav_menu( 'Principal' );
+$add( $main, $home, 'Home' );
+$parent = $add( $main, $groups_page, 'Grupos Hokkaido' );
+foreach ( $groups as $group ) {
+	$short = get_field( 'titulo_cartao', $group );
+	$add( $main, $group, $short ? $short : get_the_title( $group ), $parent );
+}
+$add( $main, $history, 'História da Imigração Japonesa no Brasil' );
+$add( $main, $century, $menu_century );
+$add( $main, $contact, 'Contato' );
+set_theme_mod( 'nav_menu_locations', array( 'principal' => $main ) );
+flush_rewrite_rules();
+WP_CLI::success( 'Conteúdo inicial pronto.' );

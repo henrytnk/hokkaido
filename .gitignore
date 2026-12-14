@@ -1,0 +1,14 @@
+.DS_Store
+local-login.txt
+
+# WordPress: only our plugin and theme are ours
+/cms/*
+!/cms/wp-content/
+/cms/wp-content/*
+!/cms/wp-content/plugins/
+/cms/wp-content/plugins/*
+!/cms/wp-content/plugins/hokkaido-core/
+!/cms/wp-content/themes/
+/cms/wp-content/themes/*
+!/cms/wp-content/themes/hokkaido-headless/
+

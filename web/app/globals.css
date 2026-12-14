@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* Colors and title font come from WordPress (lib/theme.ts). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: color-mix(in oklab, var(--fg) 66%, var(--bg));
+  --color-line: color-mix(in oklab, var(--fg) 14%, var(--bg));
+  --color-accent: var(--accent);
+  --color-seal: var(--site-accent);
+  --color-emblem: var(--site-dark);
+
+  --font-sans: var(--font-gothic), "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-title: var(--site-title), "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-ja: var(--font-mincho), "Hiragino Mincho ProN", serif;
+}
+
+@theme {
+  --text-display: clamp(2rem, 4.6vw, 4.25rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.5rem, 2.2vw, 2rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.02em;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    --bg: var(--site-bg);
+    --fg: var(--site-fg);
+    --accent: var(--site-accent);
+  }
+  body {
+    @apply bg-bg font-sans text-[1.0625rem] leading-[1.75] text-fg antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-title font-medium text-balance;
+  }
+  p {
+    @apply text-pretty;
+  }
+  button,
+  summary {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+}
+
+/* Section backgrounds */
+@utility tone-neve {
+  @apply bg-bg text-fg;
+}
+@utility tone-gelo {
+  --bg: var(--site-soft);
+  @apply bg-bg text-fg;
+}
+@utility tone-indigo {
+  --bg: var(--site-dark);
+  --fg: white;
+  --accent: white;
+  @apply bg-bg text-fg;
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[84rem] px-5 md:px-10;
+}
+
+/* Japanese text, top to bottom */
+@utility vertical {
+  writing-mode: vertical-rl;
+  @apply font-ja;
+}
+
+/* Text written in the WordPress editor */
+@utility rich {
+  overflow-wrap: anywhere;
+  & > * + * {
+    @apply mt-5;
+  }
+  & h2 {
+    @apply mt-14 text-title;
+  }
+  & h3 {
+    @apply mt-10 text-xl leading-snug;
+  }
+  & > :first-child {
+    @apply mt-0;
+  }
+  & a {
+    @apply underline decoration-line underline-offset-4 transition-colors duration-300 hover:text-accent hover:decoration-accent;
+  }
+  & ul {
+    @apply divide-y divide-line border-y border-line;
+  }
+  & ul li {
+    @apply py-3;
+  }
+  & ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  & blockquote {
+    @apply border-l border-accent pl-6;
+  }
+  & img {
+    @apply h-auto max-w-full;
+  }
+  & table {
+    @apply block max-w-full overflow-x-auto;
+  }
+  & :is(td, th) {
+    @apply border-b border-line py-3 pr-6 text-left;
+  }
+}
+
+/* The opening fades in. If the script never runs, it shows up by itself. */
+.motion [data-intro] {
+  opacity: 0;
+  animation: show 400ms 2500ms forwards;
+}
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
+
+dialog::backdrop {
+  @apply bg-black/90;
+}

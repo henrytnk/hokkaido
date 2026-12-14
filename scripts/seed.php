@@ -223,6 +223,7 @@ $seinenkai = $create( 'grupo', 'Shimaenaga Seinen', 'seinenkai', array(
 	'capa'           => $seinen_photos[0],
 	'capa_cor'       => '#EFF8FF',
 	'capa_movimento' => 'neve',
+	'instagram' => '@seinen_hokkaido',
 	'eventos'   => $seinen_events,
 	'descricao' => '<h2>Oi, nós somos o Shimaenaga Seinen!</h2>'
 		. '<p>O Seinen Hokkaido nasceu em 2026 de uma vontade bem simples: reunir jovens que têm ligação com Hokkaido e querer estar mais perto da Associação Hokkaido.</p>'
@@ -287,7 +288,7 @@ $home = $create( 'page', 'Home', 'inicio', array(
 		),
 		array( 'acf_fc_layout' => 'eventos', 'titulo' => 'Eventos', 'fundo' => 'neve', 'modo' => 'todos' ),
 		array( 'acf_fc_layout' => 'grupos', 'titulo' => 'Grupos Hokkaido', 'fundo' => 'neve' ),
-		array( 'acf_fc_layout' => 'instagram', 'titulo' => 'Instagram', 'perfil' => '@seinen_hokkaido', 'fundo' => 'neve' ),
+		array( 'acf_fc_layout' => 'instagram', 'titulo' => 'Instagram', 'perfil' => '@hokkaido_br', 'fundo' => 'neve' ),
 	),
 ) );
 update_option( 'show_on_front', 'page' );

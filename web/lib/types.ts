@@ -189,6 +189,7 @@ export type GroupEntry = EntryBase & {
     encontros?: string;
     local?: string;
     descricao?: string;
+    instagram?: string;
     contatos?: { nome: string; valor: string; nota: string }[] | false;
     fotos?: Img[] | false;
     eventos?: { titulo: string; data?: string; texto?: string; fotos?: Img[] | false }[] | false;

@@ -245,6 +245,27 @@
             "max_size": 0
         },
         {
+            "key": "field_5e1c0a7d3b930",
+            "label": "Instagram",
+            "name": "instagram",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Opcional. Mostra os posts mais recentes na página do grupo. Exemplo: @nome. O perfil precisa ser público.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": false
+        },
+        {
             "key": "field_5e1c0a7d3b901",
             "label": "Eventos",
             "name": "eventos",
@@ -386,5 +407,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1797248941
+    "modified": 1797257506
 }

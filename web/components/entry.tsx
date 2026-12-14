@@ -5,7 +5,7 @@ import { Gallery } from "./gallery";
 import { HeadingText } from "./heading-text";
 import { Link, solidButton } from "./link";
 import { Photo } from "./photo";
-import { Prose, Sections } from "./sections";
+import { Instagram, Prose, Sections } from "./sections";
 
 /** The opening of every page: plain, or with the picture chosen in WordPress. */
 function Title({ title, ja, intro, top }: { title: string; ja?: string; intro?: string; top: Top }) {
@@ -181,6 +181,7 @@ function Group({ e }: { e: GroupEntry }) {
           </div>
         </section>
       ))}
+      {f.instagram && <Instagram full s={{ layout: "instagram", titulo: "Nosso Insta", perfil: f.instagram }} />}
     </>
   );
 }

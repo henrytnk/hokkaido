@@ -24,14 +24,25 @@ export function Prose({ html, className = "" }: { html: string; className?: stri
 }
 
 /** Shared frame: a thin line, the title on the left and the content on the right. */
-function Frame({ s, wide = false, children }: { s: Section; wide?: boolean; children?: React.ReactNode }) {
+/** "wide" fills the row when there is no heading. "full" always does, with the heading on top. */
+function Frame({
+  s,
+  wide = false,
+  full = false,
+  children,
+}: {
+  s: Section;
+  wide?: boolean;
+  full?: boolean;
+  children?: React.ReactNode;
+}) {
   const heading = Boolean(s.titulo || s.texto || s.ja);
   return (
     <section id={s.ancora || undefined} className={`tone-${s.fundo || "neve"} scroll-mt-18`}>
       <div className="wrap">
         <div className="grid gap-x-10 gap-y-12 border-t border-line py-16 md:py-28 lg:grid-cols-12">
           {heading && (
-            <div data-reveal className={children ? "lg:col-span-4" : "lg:col-span-8"}>
+            <div data-reveal className={children && !full ? "lg:col-span-4" : "lg:col-span-8"}>
               {s.ja && (
                 <p lang="ja" className="mb-3 font-ja text-lg text-muted">
                   {s.ja}
@@ -46,7 +57,9 @@ function Frame({ s, wide = false, children }: { s: Section; wide?: boolean; chil
             </div>
           )}
           {children && (
-            <div className={`min-w-0 ${heading || !wide ? "lg:col-span-8 lg:col-start-5" : "lg:col-span-12"}`}>
+            <div
+              className={`min-w-0 ${full || (wide && !heading) ? "lg:col-span-12" : "lg:col-span-8 lg:col-start-5"}`}
+            >
               {children}
             </div>
           )}
@@ -274,11 +287,11 @@ function Table({ s }: { s: SectionOf<"tabela"> }) {
   );
 }
 
-function Instagram({ s }: { s: SectionOf<"instagram"> }) {
+export function Instagram({ s, full }: { s: SectionOf<"instagram">; full?: boolean }) {
   const user = instagramUser(s.perfil ?? "");
   if (!user) return null;
   return (
-    <Frame s={s}>
+    <Frame s={s} full={full}>
       <InstagramFeed key={user} user={user} />
       <MoreLink
         link={{ url: `https://www.instagram.com/${user}/`, title: `@${user}`, target: "_blank" }}

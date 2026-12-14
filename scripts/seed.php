@@ -185,6 +185,60 @@ $groups = array(
 	), 6 ),
 );
 
+/* ---------- Seinenkai: text from instagram.com/seinen_hokkaido, photos from there and from the group's own files ---------- */
+$seinen_photos = $album( 'grupos/seinenkai', 'Seinenkai' );
+update_post_meta( $seinen_photos[0], '_wp_attachment_image_alt', 'Três shimaenagas em um galho com neve' );
+$seinen_events = array();
+foreach ( array(
+	array( '01-pinacoteca', 'Pinacoteca + Karaokê Outubro', '' ),
+	array( '02-keiroukai', 'Keiroukai + aniversariantes de setembro', '' ),
+	array( '03-karaoke-agosto', 'Karaokê + aniversariantes de agosto', '' ),
+	array( '04-trilha', 'Trilha Hokkaido + Fukuoka', '16/08/2026' ),
+	array( '05-otsukarekai', 'Otsukarekai HM + FJ 2026', '' ),
+	array( '06-okinawa-festival', 'Okinawa Festival 2026', '' ),
+	array( '07-festival-do-japao', 'Festival do Japão 2026', '' ),
+	array( '08-palestra-turismo', 'Palestra Turismo em Hokkaido', '08/07/2026' ),
+	array( '09-workshop-ainu', 'Workshop Ainu', '27/06/2026' ),
+	array( '10-jogo-do-brasil', 'Jogo do Brasil no Hokkaido', '13/06/2026' ),
+	array( '11-hokkaido-matsuri', 'Hokkaido Matsuri 2026', '' ),
+) as list( $dir, $name, $date ) ) {
+	$seinen_events[] = array( 'titulo' => $name, 'data' => $date, 'fotos' => $album( "grupos/seinenkai-eventos/$dir", $name ) );
+}
+$seinen_alts = array( 'Seinen Fukuoka e Seinen Hokkaido em Pedra Grande, Atibaia', 'Grupo na Trilha Minha Deusa', 'Subida da trilha', 'Grupo quase no topo', 'Vista do topo da Pedra Grande', 'Motiyori no topo', 'Turma no topo', 'Turma na trilha', 'Turma na Pedra Grande', 'Selfie da turma no topo', 'Vista da Pedra Grande', 'Turma no fim da trilha', 'Pedra Grande, Atibaia' );
+foreach ( $seinen_events[3]['fotos'] as $i => $photo ) {
+	update_post_meta( $photo, '_wp_attachment_image_alt', $seinen_alts[ $i ] );
+}
+$seinen_board = $album( 'grupos/seinenkai-diretoria', 'Diretoria do Seinenkai' );
+foreach ( array( 'Renata', 'Yuji', 'Miho', 'Umê', 'Yumi', 'Thaís', 'Karen', 'Stella', 'Thaís Tiemi', 'Nei' ) as $i => $person ) {
+	wp_update_post( array( 'ID' => $seinen_board[ $i ], 'post_title' => $person, 'post_excerpt' => $person ) );
+	update_post_meta( $seinen_board[ $i ], '_wp_attachment_image_alt', $person );
+}
+$instagram = 'https://www.instagram.com/seinen_hokkaido/';
+$seinenkai = $create( 'grupo', 'Seinenkai', 'seinenkai', array(
+	'titulo_ja' => 'ブラジル北海道協会青年部',
+	'resumo'    => 'Shimaenaga • Hokkaido Seinen',
+	'local'     => 'Rua Joaquim Távora, 605 - Vila Mariana - São Paulo / SP',
+	'contatos'  => array( array( 'nome' => 'Instagram', 'valor' => $instagram ) ),
+	'fotos'     => $seinen_photos,
+	'eventos'   => $seinen_events,
+	'descricao' => '<h2>Oi, nós somos o Shimaenaga Seinen!</h2>'
+		. '<p>O Seinen Hokkaido nasceu em 2026 de uma vontade bem simples: reunir jovens que têm ligação com Hokkaido e querer estar mais perto da Associação Hokkaido.</p>'
+		. '<p>A Associação já teve um seinen, o <a href="/grupos/higuma">Higuma</a>, que com o tempo virou um departamento de voluntários. O Shimaenaga chegou para ocupar esse espaço de novo e garantir que a próxima geração continue fazendo parte dessa história.</p>'
+		. '<p>O nome vem daquele passarinho fofo que só existe em Hokkaido, a "fada da neve".</p>'
+		. '<p>Aqui o principal é estar junto. Se você quer conhecer a turma, saber mais ou fazer parte, manda uma <a href="' . $instagram . '">DM</a> pra gente.</p>'
+		. '<p>はじめまして！</p>'
+		. '<h2>Diretoria 2026-2027</h2>'
+		. '<ul><li>Liderança: Renata (diretora) e Yuji (vice-diretor)</li><li>Pessoas/RH: Miho e Umê</li><li>Marketing: Yumi e Thaís</li><li>Projetos: Karen, Stella e Thaís Tiemi</li><li>Tesouraria: Nei</li></ul>'
+		. '[gallery ids="' . implode( ',', $seinen_board ) . '" columns="5" size="medium" link="none"]'
+		. '<h2>Pedra Grande Atibaia</h2>'
+		. '<p>No dia 16/08 o Seinen de Fukuoka e o Seinen Hokkaido fizeram juntos a Trilha Minha Deusa da Pedra Grande de Atibaia! Foram em torno de 6km (ida e volta) e 500m de desnível de altitude, levando em torno de 5h para completarmos.</p>'
+		. '<p>Chegando no topo, fizemos um motiyori delicioso para repor nossas energias enquanto apreciávamos a vista.</p>'
+		. '<p>Foi um dia muito divertido de integração, e já estamos ansiosos para a próxima trilha!</p>'
+		. '<p>Um agradecimento especial ao Yuji, Nei, Ume, Renata e Yumi pela organização!</p>',
+), 7 );
+/* ---------- End of Seinenkai ---------- */
+$groups[] = $seinenkai;
+
 /* ---------- Photo albums ---------- */
 $ceremony = $album( 'solenidade', 'Centenário da Imigração Hokkaido e 80 Anos da Associação' );
 $arrival  = $album( 'yukidaruma-chegada', 'Armazenamento do Yukidaruma' );

@@ -18,6 +18,7 @@ export function Gallery({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
+  const [open, setOpen] = useState(false);
   const photo = photos[index];
   const move = (step: number) => setIndex((i) => (i + step + photos.length) % photos.length);
 
@@ -32,6 +33,7 @@ export function Gallery({
               aria-label={`Ampliar: ${p.alt || `foto ${i + 1}`}`}
               onClick={() => {
                 setIndex(i);
+                setOpen(true);
                 dialog.current?.showModal();
               }}
             >
@@ -52,6 +54,7 @@ export function Gallery({
         aria-label="Fotos"
         data-lenis-prevent
         className="m-auto h-dvh max-h-none w-full max-w-none bg-transparent p-4 text-white"
+        onClose={(e) => setOpen(e.currentTarget.open)}
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") move(1);
@@ -59,18 +62,22 @@ export function Gallery({
         }}
       >
         <div className="mx-auto flex h-full max-w-5xl flex-col items-center justify-center gap-5">
-          <Image
-            key={photo.url}
-            src={photo.url}
-            width={photo.width}
-            height={photo.height}
-            alt={photo.alt}
-            sizes="90vw"
-            className="h-auto max-h-[72dvh] w-auto max-w-full object-contain"
-            style={{
-              width: `min(100%, ${Math.max(photo.width, Math.min(photo.width * 2, 760))}px)`,
-            }}
-          />
+          {/* Only while open, so closed galleries do not download large photos. */}
+          {open && (
+            <Image
+              key={photo.url}
+              src={photo.url}
+              width={photo.width}
+              height={photo.height}
+              alt={photo.alt}
+              loading="eager"
+              sizes="90vw"
+              className="h-auto max-h-[72dvh] w-auto max-w-full object-contain"
+              style={{
+                width: `min(100%, ${Math.max(photo.width, Math.min(photo.width * 2, 760))}px)`,
+              }}
+            />
+          )}
           <p className="text-center text-sm" aria-live="polite">
             {photo.caption} {index + 1} / {photos.length}
           </p>

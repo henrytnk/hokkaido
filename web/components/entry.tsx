@@ -100,6 +100,10 @@ function Event({ e }: { e: EventEntry }) {
 function Group({ e }: { e: GroupEntry }) {
   const f = e.fields;
   const photos = f.fotos || [];
+  // Up to three photos sit beside the text. With more, the first one does and the rest go below.
+  const beside = photos.length > 3 ? photos.slice(0, 1) : photos;
+  const below = photos.slice(beside.length);
+  const events = (f.eventos || []).filter((event) => event.fotos && event.fotos.length > 0);
   const facts: [string, React.ReactNode][] = [
     ["Quando", f.encontros],
     ["Onde", f.local],
@@ -128,7 +132,13 @@ function Group({ e }: { e: GroupEntry }) {
         aside={
           aside && (
             <div className="space-y-10 lg:sticky lg:top-28">
-              {photos.length > 0 && <Gallery photos={photos} columns="grid-cols-2 lg:grid-cols-1" ratio="" />}
+              {beside.length > 0 && (
+                <Gallery
+                  photos={beside}
+                  columns={beside.length > 1 ? "grid-cols-2 lg:grid-cols-1" : "grid-cols-1"}
+                  ratio=""
+                />
+              )}
               {facts.some(([, value]) => value) && <Facts rows={facts} />}
             </div>
           )
@@ -136,6 +146,28 @@ function Group({ e }: { e: GroupEntry }) {
       >
         {f.descricao && <Prose html={f.descricao} />}
       </Body>
+      {below.length > 0 && (
+        <div className="wrap">
+          <div className="border-t border-line py-14 md:py-24">
+            <Gallery photos={below} />
+          </div>
+        </div>
+      )}
+      {events.map((event, i) => (
+        <section key={i} className="wrap">
+          <div className="grid gap-x-10 gap-y-8 border-t border-line py-14 md:py-20 lg:grid-cols-12">
+            <header className="lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
+                <h2 className="text-title text-balance">{event.titulo}</h2>
+                {event.data && <p className="mt-2 text-muted">{event.data}</p>}
+              </div>
+            </header>
+            <div className="min-w-0 lg:col-span-8">
+              <Gallery photos={event.fotos || []} columns="grid-cols-2 sm:grid-cols-3" />
+            </div>
+          </div>
+        </section>
+      ))}
     </>
   );
 }

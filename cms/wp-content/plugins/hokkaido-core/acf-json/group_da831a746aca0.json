@@ -243,6 +243,104 @@
             "max_width": 0,
             "max_height": 0,
             "max_size": 0
+        },
+        {
+            "key": "field_5e1c0a7d3b901",
+            "label": "Eventos",
+            "name": "eventos",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Aparecem no fim da página, cada um com suas fotos.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "button_label": "Adicionar evento",
+            "collapsed": "field_5e1c0a7d3b902",
+            "allow_in_bindings": false,
+            "min": 0,
+            "max": 0,
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_5e1c0a7d3b902",
+                    "label": "Nome do evento",
+                    "name": "titulo",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "70",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_5e1c0a7d3b901",
+                    "allow_in_bindings": false
+                },
+                {
+                    "key": "field_5e1c0a7d3b903",
+                    "label": "Data",
+                    "name": "data",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Opcional. Exemplo: 27\/06\/2026",
+                    "required": 0,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_5e1c0a7d3b901",
+                    "allow_in_bindings": false
+                },
+                {
+                    "key": "field_5e1c0a7d3b904",
+                    "label": "Fotos",
+                    "name": "fotos",
+                    "aria-label": "",
+                    "type": "gallery",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "insert": "append",
+                    "mime_types": "jpg,jpeg,png,webp,avif",
+                    "min": 0,
+                    "max": 0,
+                    "min_width": 0,
+                    "min_height": 0,
+                    "min_size": 0,
+                    "max_width": 0,
+                    "max_height": 0,
+                    "max_size": 0,
+                    "parent_repeater": "field_5e1c0a7d3b901",
+                    "allow_in_bindings": false
+                }
+            ]
         }
     ],
     "location": [
@@ -266,5 +364,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1797211535
+    "modified": 1797213503
 }

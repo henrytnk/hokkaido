@@ -71,6 +71,7 @@ add_action(
 	function () {
 		add_theme_support( 'post-thumbnails' );
 		add_theme_support( 'menus' );
+		add_theme_support( 'html5', array( 'gallery', 'caption' ) );
 		register_nav_menus(
 			array(
 				'principal' => 'Menu principal',

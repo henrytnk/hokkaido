@@ -71,6 +71,23 @@ export function Motion() {
             }),
         });
 
+        // The opening picture scrolls a little slower than the page.
+        const picture = document.querySelector<HTMLElement>("[data-parallax]");
+        if (picture?.parentElement) {
+          const section = picture.parentElement;
+          gsap.to(picture, {
+            y: () => section.offsetHeight * 0.16,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: () => `top ${section.offsetTop}px`,
+              end: "bottom top",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          });
+        }
+
         const drift = document.querySelector("[data-drift]");
         if (drift) {
           gsap.to(drift, { y: 36, ease: "none", scrollTrigger: { trigger: drift, start: "top top", scrub: true } });

@@ -55,6 +55,8 @@ function Frame({ s, wide = false, children }: { s: Section; wide?: boolean; chil
   );
 }
 
+const focus = { esquerda: "object-[33%_50%]", centro: "object-center", direita: "object-[67%_50%]" };
+
 function Hero({ s }: { s: SectionOf<"hero"> }) {
   const e = s.evento;
   return (
@@ -64,15 +66,18 @@ function Hero({ s }: { s: SectionOf<"hero"> }) {
     >
       {s.imagem && (
         <>
-          <Image
-            src={s.imagem.url}
-            alt=""
-            fill
-            preload
-            sizes="(min-width: 48rem) max(100vw, 117rem), 84rem"
-            className="-z-10 object-cover object-bottom"
-          />
-          {!s.imagem_clara && <div className="absolute inset-0 -z-10 bg-black/50" />}
+          {/* Taller than the section, so it can slide without showing an edge. */}
+          <div data-parallax className="absolute inset-x-0 -top-[16%] bottom-0 -z-10">
+            <Image
+              src={s.imagem.url}
+              alt=""
+              fill
+              preload
+              sizes="(min-width: 48rem) max(100vw, 130rem), 100rem"
+              className={`object-cover ${s.imagem_clara ? "object-bottom" : focus[s.imagem_foco || "centro"]}`}
+            />
+          </div>
+          {!s.imagem_clara && <div className="photo-shade absolute inset-0 -z-10" />}
         </>
       )}
       <div className="absolute inset-0 -z-10">

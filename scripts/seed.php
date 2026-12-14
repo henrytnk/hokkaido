@@ -364,9 +364,8 @@ foreach ( array(
 	update_field( 'field_5e1c0a7d3b907', $color, $place->ID );
 	update_field( 'field_5e1c0a7d3b909', $movement, $place->ID );
 }
-update_sub_field( array( 'secoes', 1, 'imagem' ), $image( 'topo/yotei.webp', '' ), $home );
-update_sub_field( array( 'secoes', 1, 'imagem_clara' ), 1, $home );
-update_sub_field( array( 'secoes', 1, 'movimento' ), 'neve', $home );
+update_sub_field( array( 'secoes', 1, 'imagem' ), $image( 'geral/sede-rua.jpg', 'Prédio de tijolos do Centro de Intercâmbio Brasil-Hokkaido' ), $home );
+update_sub_field( array( 'secoes', 1, 'imagem_foco' ), 'esquerda', $home );
 /* ---------- End of page tops ---------- */
 
 /* ---------- Menus ---------- */

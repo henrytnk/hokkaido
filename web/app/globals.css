@@ -71,6 +71,13 @@
   @apply bg-bg text-fg;
 }
 
+/* Shade only where the white words sit, so the rest of the photo stays bright. */
+@utility photo-shade {
+  background:
+    radial-gradient(ellipse 75% 95% at 0% 100%, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.42) 45%, transparent),
+    linear-gradient(to left, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.32) 14%, transparent 32%), rgb(0 0 0 / 0.08);
+}
+
 @utility wrap {
   @apply mx-auto w-full max-w-[84rem] px-5 md:px-10;
 }

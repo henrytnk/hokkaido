@@ -262,7 +262,7 @@
                             "name": "imagem",
                             "aria-label": "",
                             "type": "image",
-                            "instructions": "Opcional. Substitui a ilustração da montanha. Use fotos com pelo menos 1920 px de largura.",
+                            "instructions": "A imagem cobre toda a abertura da página.",
                             "required": 0,
                             "conditional_logic": false,
                             "wrapper": {
@@ -282,6 +282,36 @@
                             "max_size": 0
                         },
                         {
+                            "key": "field_5e1c0a7d3b913",
+                            "label": "Foco da imagem",
+                            "name": "imagem_foco",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "A parte que continua visível em telas estreitas.",
+                            "required": 0,
+                            "conditional_logic": false,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "esquerda": "Esquerda",
+                                "centro": "Centro",
+                                "direita": "Direita"
+                            },
+                            "default_value": "centro",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "allow_in_bindings": false,
+                            "create_options": 0,
+                            "save_options": 0
+                        },
+                        {
                             "key": "field_5e1c0a7d3b911",
                             "label": "Imagem clara",
                             "name": "imagem_clara",
@@ -291,7 +321,7 @@
                             "required": 0,
                             "conditional_logic": false,
                             "wrapper": {
-                                "width": "25",
+                                "width": "50",
                                 "class": "",
                                 "id": ""
                             },
@@ -312,7 +342,7 @@
                             "required": 0,
                             "conditional_logic": false,
                             "wrapper": {
-                                "width": "25",
+                                "width": "50",
                                 "class": "",
                                 "id": ""
                             },
@@ -2886,5 +2916,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1797248941
+    "modified": 1797254975
 }

@@ -103,6 +103,7 @@ export type Section =
       botoes: Button[] | false;
       imagem: Img | false | null;
       imagem_clara?: boolean;
+      imagem_foco?: "esquerda" | "centro" | "direita";
       movimento?: Movement;
       evento: EventCard | null;
     })

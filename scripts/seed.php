@@ -269,6 +269,35 @@ $create( 'jornal', 'Geppo nº 350 - junho de 2020', 'geppo-350', array(
 
 /* ---------- Pages ---------- */
 $menu_century = 'Centenario da Imigração e 80 anos de Associação';
+/* ---------- Newest posts from instagram.com/hokkaido_br, December 2026 ---------- */
+$insta = array();
+foreach ( array(
+	array( 'mcfujiki/reel/DffSzbotrgM', 'Grupo tocando taiko no palco' ),
+	array( 'fukushima.br/reel/DesoX5uO25j', 'Cartaz do Tohoku Hokkaido Matsuri 2026' ),
+	array( 'hokkaido_br/p/Deo9aprx-XI', 'Cartaz do Scout Matsuri 2026, 18 de outubro' ),
+	array( 'higuma_hokkaido/p/DeLKrBZheq-', 'Cartaz do Tohoku Hokkaido Matsuri 2026, com as comidas' ),
+	array( 'ishin_yosakoi_soran/reel/Dcs1ejAxBs6', 'Ishin Yosakoi Soran no 20º Bunka Matsuri' ),
+	array( 'hokkaido_br/p/Da1NBl4RbrS', 'Agradecimento pela visita ao 27º Festival do Japão' ),
+	array( 'hokkaido_br/p/DaniyDmkWew', 'Convite para o estande no 27º Festival do Japão' ),
+	array( 'kenren.oficial/reel/DamDZwyEgbk', 'Vídeo sobre Hokkaido' ),
+	array( 'hokkaido_br/p/DZDu-FbEQqU', 'Cartaz do Workshop da Cultura Ainu' ),
+	array( 'hokkaido_br/p/DYgBBFOjPvo', 'Convite para ser voluntário na Associação' ),
+	array( 'hokkaido_br/p/DYPAoATvhxi', 'Cartaz do 32º Festival de Hokkaido' ),
+	array( 'hokkaido_br/p/DXDG0rLkRZK', 'Como jogar Go' ),
+	array( 'hokkaido_br/p/DXCGCuDkWV9', 'Cartaz da Tarde de Board Games' ),
+	array( 'dracrisnagao/p/DP9UMmiDtCb', 'Cartaz do Tohoku Hokkaido Matsuri 2025' ),
+	array( 'hokkaido_br/p/DL5-AyUszEk', 'Convite para o estande no 26º Festival do Japão' ),
+	array( 'hokkaido_br/p/DLC5oO8sjN9', '117 anos de imigração japonesa no Brasil' ),
+	array( 'hokkaido_br/p/DJ9jCmetqCE', 'Cartaz do 31º Festival de Hokkaido' ),
+	array( 'dracrisnagao/reel/DI669P6P2eE', 'Voluntários na cozinha' ),
+	array( 'hokkaido_br/p/DIZJgAEuxHF', 'Cartaz do Torneio Hokkaido de Truco' ),
+	array( 'hokkaido_br/p/C-gF3i1PLPa', 'Aviso do Grupo Escoteiro Hokkaido, 8 de setembro de 2024' ),
+	array( 'hokkaido_br/p/C9WHsIHtBR2', 'Estande do Hokkaido no Festival do Japão' ),
+) as $i => list( $post, $alt ) ) {
+	$insta[] = array( 'imagem' => $image( sprintf( 'instagram/%02d.jpg', $i + 1 ), $alt ), 'endereco' => "https://www.instagram.com/$post/" );
+}
+/* ---------- End of posts ---------- */
+
 $home = $create( 'page', 'Home', 'inicio', array(
 	'mostrar_cabecalho' => 0,
 	'secoes'            => array(
@@ -288,7 +317,7 @@ $home = $create( 'page', 'Home', 'inicio', array(
 		),
 		array( 'acf_fc_layout' => 'eventos', 'titulo' => 'Eventos', 'fundo' => 'neve', 'modo' => 'todos' ),
 		array( 'acf_fc_layout' => 'grupos', 'titulo' => 'Grupos Hokkaido', 'fundo' => 'neve' ),
-		array( 'acf_fc_layout' => 'instagram', 'titulo' => 'Instagram', 'perfil' => '@hokkaido_br', 'fundo' => 'neve' ),
+		array( 'acf_fc_layout' => 'instagram', 'titulo' => 'Instagram', 'perfil' => '@hokkaido_br', 'posts' => $insta, 'fundo' => 'neve' ),
 	),
 ) );
 update_option( 'show_on_front', 'page' );

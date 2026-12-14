@@ -181,7 +181,7 @@ function Group({ e }: { e: GroupEntry }) {
           </div>
         </section>
       ))}
-      {f.instagram && <Instagram full s={{ layout: "instagram", titulo: "Nosso Insta", perfil: f.instagram }} />}
+      {f.instagram && <Instagram s={{ layout: "instagram", titulo: "Nosso Insta", perfil: f.instagram }} />}
     </>
   );
 }

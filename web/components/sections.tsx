@@ -287,12 +287,36 @@ function Table({ s }: { s: SectionOf<"tabela"> }) {
   );
 }
 
-export function Instagram({ s, full }: { s: SectionOf<"instagram">; full?: boolean }) {
+/** Always three rows: 3 posts each on phones, 5 on tablets and 7 on computers. */
+const threeRows =
+  "grid-cols-3 md:grid-cols-5 lg:grid-cols-7 max-md:[&>li:nth-child(n+10)]:hidden md:max-lg:[&>li:nth-child(n+16)]:hidden [&>li:nth-child(n+22)]:hidden";
+
+/** The posts chosen in WordPress or, without any, Instagram's own box. */
+export function Instagram({ s }: { s: SectionOf<"instagram"> }) {
   const user = instagramUser(s.perfil ?? "");
+  const posts = (s.posts || []).filter((post) => post.imagem && post.endereco);
   if (!user) return null;
   return (
-    <Frame s={s} full={full}>
-      <InstagramFeed key={user} user={user} />
+    <Frame s={s} full>
+      {posts.length > 0 ? (
+        <ul data-reveal className={`grid gap-1.5 md:gap-3 ${threeRows}`}>
+          {posts.map((post) => (
+            <li key={post.endereco}>
+              <a href={post.endereco} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden">
+                {post.imagem && (
+                  <Photo
+                    img={post.imagem}
+                    sizes="(min-width: 64rem) 11rem, (min-width: 48rem) 18vw, 31vw"
+                    className="aspect-[3/4] w-full object-cover transition-transform duration-1000 ease-soft group-hover:scale-[1.03]"
+                  />
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <InstagramFeed key={user} user={user} />
+      )}
       <MoreLink
         link={{ url: `https://www.instagram.com/${user}/`, title: `@${user}`, target: "_blank" }}
         className="mt-10"

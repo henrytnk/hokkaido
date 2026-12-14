@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { day, month, withHeadings } from "@/lib/format";
+import { day, instagramUser, month, withHeadings } from "@/lib/format";
 import type { Img, Options, Section, SectionOf } from "@/lib/types";
 import { AlbumGrid, EventList, GroupList, PaperGrid } from "./cards";
 import { ContactList, Map } from "./chrome";
@@ -7,6 +7,7 @@ import { ContactForm } from "./contact-form";
 import { Falling } from "./falling";
 import { Gallery } from "./gallery";
 import { HeadingText } from "./heading-text";
+import { InstagramFeed } from "./instagram";
 import { Buttons, Link, MoreLink } from "./link";
 import { Photo } from "./photo";
 import { Seal } from "./star";
@@ -273,6 +274,20 @@ function Table({ s }: { s: SectionOf<"tabela"> }) {
   );
 }
 
+function Instagram({ s }: { s: SectionOf<"instagram"> }) {
+  const user = instagramUser(s.perfil ?? "");
+  if (!user) return null;
+  return (
+    <Frame s={s}>
+      <InstagramFeed key={user} user={user} />
+      <MoreLink
+        link={{ url: `https://www.instagram.com/${user}/`, title: `@${user}`, target: "_blank" }}
+        className="mt-10"
+      />
+    </Frame>
+  );
+}
+
 function Contact({ s, o }: { s: SectionOf<"contato">; o: Options }) {
   return (
     <Frame s={s}>
@@ -373,6 +388,8 @@ function One({ s, o }: { s: Section; o: Options }) {
           <PaperGrid papers={s.itens} />
         </Frame>
       );
+    case "instagram":
+      return <Instagram s={s} />;
     case "acordeao":
       return <Accordion s={s} />;
     case "chamada":

@@ -291,6 +291,7 @@ $home = $create( 'page', 'Home', 'inicio', array(
 		),
 		array( 'acf_fc_layout' => 'eventos', 'titulo' => 'Eventos', 'fundo' => 'neve', 'modo' => 'todos' ),
 		array( 'acf_fc_layout' => 'grupos', 'titulo' => 'Grupos Hokkaido', 'fundo' => 'neve' ),
+		array( 'acf_fc_layout' => 'instagram', 'titulo' => 'Instagram', 'perfil' => '@seinen_hokkaido', 'fundo' => 'neve' ),
 	),
 ) );
 update_option( 'show_on_front', 'page' );

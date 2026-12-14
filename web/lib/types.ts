@@ -135,6 +135,7 @@ export type Section =
       formato?: "grade" | "legenda";
     })
   | (Base & { layout: "jornais"; itens: PaperCard[] })
+  | (Base & { layout: "instagram"; perfil: string })
   | (Base & {
       layout: "acordeao";
       itens: { pergunta: string; resposta: string }[] | false;

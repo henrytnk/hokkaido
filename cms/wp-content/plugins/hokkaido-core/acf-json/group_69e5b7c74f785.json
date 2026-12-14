@@ -2888,6 +2888,151 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_5e1c0a7d3b920": {
+                    "key": "layout_5e1c0a7d3b920",
+                    "name": "instagram",
+                    "label": "Instagram",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_5e1c0a7d3b921",
+                            "label": "Título",
+                            "name": "titulo",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": false,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "allow_in_bindings": false
+                        },
+                        {
+                            "key": "field_5e1c0a7d3b922",
+                            "label": "Perfil",
+                            "name": "perfil",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Nome ou endereço do perfil, como @seinen_hokkaido. O perfil precisa ser público. As publicações novas aparecem sozinhas.",
+                            "required": 1,
+                            "conditional_logic": false,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "allow_in_bindings": false
+                        },
+                        {
+                            "key": "field_5e1c0a7d3b923",
+                            "label": "Texto em japonês",
+                            "name": "ja",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Aparece acima do título.",
+                            "required": 0,
+                            "conditional_logic": false,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "allow_in_bindings": false
+                        },
+                        {
+                            "key": "field_5e1c0a7d3b924",
+                            "label": "Fundo",
+                            "name": "fundo",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": false,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "neve": "Branco",
+                                "gelo": "Suave",
+                                "indigo": "Escuro"
+                            },
+                            "default_value": "neve",
+                            "return_format": "value",
+                            "ui": 0,
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "allow_in_bindings": false
+                        },
+                        {
+                            "key": "field_5e1c0a7d3b925",
+                            "label": "Âncora",
+                            "name": "ancora",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Para links do tipo #historia.",
+                            "required": 0,
+                            "conditional_logic": false,
+                            "wrapper": {
+                                "width": "20",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "allow_in_bindings": false
+                        },
+                        {
+                            "key": "field_5e1c0a7d3b926",
+                            "label": "Esconder seção",
+                            "name": "ocultar",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": false,
+                            "wrapper": {
+                                "width": "15",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": 0,
+                            "ui": 1,
+                            "message": "",
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "allow_in_bindings": false
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "allow_in_bindings": false,
@@ -2916,5 +3061,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1797254975
+    "modified": 1797255868
 }

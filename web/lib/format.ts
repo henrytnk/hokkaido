@@ -26,6 +26,10 @@ export function hours(e: EventInfo) {
 
 export const hasLink = (link: Link | "" | undefined): link is Link => Boolean(link && link.url);
 
+/** The user name in "@name", "name" or a full Instagram address. */
+export const instagramUser = (value: string) =>
+  value.trim().match(/^(?:@|(?:https?:\/\/)?(?:www\.)?instagram\.com\/)?([\w.]{1,30})\/?(?:\?.*)?$/i)?.[1] ?? "";
+
 /** Turns a phone, e-mail or address typed in WordPress into something clickable. */
 export function contactHref(value: string, note = "") {
   const text = value.trim();

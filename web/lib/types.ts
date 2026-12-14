@@ -184,7 +184,7 @@ export type GroupEntry = EntryBase & {
     descricao?: string;
     contatos?: { nome: string; valor: string; nota: string }[] | false;
     fotos?: Img[] | false;
-    eventos?: { titulo: string; data?: string; fotos?: Img[] | false }[] | false;
+    eventos?: { titulo: string; data?: string; texto?: string; fotos?: Img[] | false }[] | false;
   };
 };
 export type AlbumEntry = EntryBase & {

@@ -311,6 +311,28 @@
                     "allow_in_bindings": false
                 },
                 {
+                    "key": "field_5e1c0a7d3b905",
+                    "label": "Texto",
+                    "name": "texto",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "Opcional. Aparece abaixo do nome do evento.",
+                    "required": 0,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "default_value": "",
+                    "delay": 0,
+                    "parent_repeater": "field_5e1c0a7d3b901",
+                    "allow_in_bindings": false
+                },
+                {
                     "key": "field_5e1c0a7d3b904",
                     "label": "Fotos",
                     "name": "fotos",
@@ -364,5 +386,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1797213503
+    "modified": 1797213833
 }

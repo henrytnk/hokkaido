@@ -160,6 +160,7 @@ function Group({ e }: { e: GroupEntry }) {
               <div className="lg:sticky lg:top-28">
                 <h2 className="text-title text-balance">{event.titulo}</h2>
                 {event.data && <p className="mt-2 text-muted">{event.data}</p>}
+                {event.texto && <Prose html={event.texto} className="mt-6" />}
               </div>
             </header>
             <div className="min-w-0 lg:col-span-8">

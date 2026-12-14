@@ -208,6 +208,11 @@ $seinen_alts = array( 'Seinen Fukuoka e Seinen Hokkaido em Pedra Grande, Atibaia
 foreach ( $seinen_events[3]['fotos'] as $i => $photo ) {
 	update_post_meta( $photo, '_wp_attachment_image_alt', $seinen_alts[ $i ] );
 }
+$seinen_events[3]['texto'] = '<h3>Pedra Grande Atibaia</h3>'
+	. '<p>No dia 16/08 o Seinen de Fukuoka e o Seinen Hokkaido fizeram juntos a Trilha Minha Deusa da Pedra Grande de Atibaia! Foram em torno de 6km (ida e volta) e 500m de desnível de altitude, levando em torno de 5h para completarmos.</p>'
+	. '<p>Chegando no topo, fizemos um motiyori delicioso para repor nossas energias enquanto apreciávamos a vista.</p>'
+	. '<p>Foi um dia muito divertido de integração, e já estamos ansiosos para a próxima trilha!</p>'
+	. '<p>Um agradecimento especial ao Yuji, Nei, Ume, Renata e Yumi pela organização!</p>';
 $seinen_board = $album( 'grupos/seinenkai-diretoria', 'Diretoria do Seinenkai' );
 foreach ( array( 'Renata', 'Yuji', 'Miho', 'Umê', 'Yumi', 'Thaís', 'Karen', 'Stella', 'Thaís Tiemi', 'Nei' ) as $i => $person ) {
 	wp_update_post( array( 'ID' => $seinen_board[ $i ], 'post_title' => $person, 'post_excerpt' => $person ) );
@@ -229,12 +234,7 @@ $seinenkai = $create( 'grupo', 'Seinenkai', 'seinenkai', array(
 		. '<p>はじめまして！</p>'
 		. '<h2>Diretoria 2026-2027</h2>'
 		. '<ul><li>Liderança: Renata (diretora) e Yuji (vice-diretor)</li><li>Pessoas/RH: Miho e Umê</li><li>Marketing: Yumi e Thaís</li><li>Projetos: Karen, Stella e Thaís Tiemi</li><li>Tesouraria: Nei</li></ul>'
-		. '[gallery ids="' . implode( ',', $seinen_board ) . '" columns="5" size="medium" link="none"]'
-		. '<h2>Pedra Grande Atibaia</h2>'
-		. '<p>No dia 16/08 o Seinen de Fukuoka e o Seinen Hokkaido fizeram juntos a Trilha Minha Deusa da Pedra Grande de Atibaia! Foram em torno de 6km (ida e volta) e 500m de desnível de altitude, levando em torno de 5h para completarmos.</p>'
-		. '<p>Chegando no topo, fizemos um motiyori delicioso para repor nossas energias enquanto apreciávamos a vista.</p>'
-		. '<p>Foi um dia muito divertido de integração, e já estamos ansiosos para a próxima trilha!</p>'
-		. '<p>Um agradecimento especial ao Yuji, Nei, Ume, Renata e Yumi pela organização!</p>',
+		. '[gallery ids="' . implode( ',', $seinen_board ) . '" columns="5" size="medium" link="none"]',
 ), 7 );
 /* ---------- End of Seinenkai ---------- */
 $groups[] = $seinenkai;

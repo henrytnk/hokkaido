@@ -60,6 +60,10 @@
   --bg: var(--site-soft);
   @apply bg-bg text-fg;
 }
+@utility tone-ceu {
+  --bg: #eef5fb;
+  @apply bg-bg text-fg;
+}
 @utility tone-indigo {
   --bg: var(--site-dark);
   --fg: white;
@@ -85,15 +89,15 @@
   mask-composite: intersect;
 }
 
-/* Light snow. Each flake rides a line as tall as the area, so it only ever moves by transform. */
-.snow i {
+/* Small things drifting. Each rides a line as tall as the area, so it only ever moves by transform. */
+.falling i {
   position: absolute;
   inset-block: 0;
   width: var(--size);
-  animation: snow linear infinite;
+  animation: falling linear infinite;
   will-change: transform;
 }
-.snow i::before {
+.falling i::before {
   content: "";
   display: block;
   aspect-ratio: 1;
@@ -101,7 +105,30 @@
   background: white;
   box-shadow: 0 0 5px color-mix(in oklab, var(--site-dark) 22%, transparent);
 }
-@keyframes snow {
+.falling-petalas i::before {
+  width: 190%;
+  aspect-ratio: 1.35;
+  border-radius: 80% 10% 75% 15%;
+  background: #f3b3c4;
+  box-shadow: none;
+  animation: petal 7s ease-in-out infinite alternate;
+}
+.falling-bolhas i,
+.falling-luzes i {
+  animation-direction: reverse;
+}
+.falling-bolhas i::before {
+  width: 160%;
+  border: 1.5px solid #8fbccb;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: none;
+}
+.falling-luzes i::before {
+  background: #f6b64f;
+  box-shadow: 0 0 10px 2px #f9cf8a;
+  opacity: 0.75;
+}
+@keyframes falling {
   from {
     transform: translate3d(0, -4%, 0);
   }
@@ -112,10 +139,21 @@
     transform: translate3d(0, 102%, 0);
   }
 }
+@keyframes petal {
+  to {
+    transform: rotate(var(--turn)) scaleY(0.55);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .snow {
+  .falling {
     display: none;
   }
+}
+
+/* The color already separates the banner from what follows. */
+.banner + * > .border-t,
+.banner + * > .wrap > .border-t {
+  border-top: 0;
 }
 
 /* Text written in the WordPress editor */

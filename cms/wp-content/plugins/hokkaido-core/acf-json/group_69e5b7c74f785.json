@@ -266,7 +266,7 @@
                             "required": 0,
                             "conditional_logic": false,
                             "wrapper": {
-                                "width": "",
+                                "width": "50",
                                 "class": "",
                                 "id": ""
                             },
@@ -280,6 +280,59 @@
                             "max_width": 0,
                             "max_height": 0,
                             "max_size": 0
+                        },
+                        {
+                            "key": "field_5e1c0a7d3b911",
+                            "label": "Imagem clara",
+                            "name": "imagem_clara",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Ligue para desenhos claros: o texto fica escuro.",
+                            "required": 0,
+                            "conditional_logic": false,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": 0,
+                            "ui": 1,
+                            "message": "",
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "allow_in_bindings": false
+                        },
+                        {
+                            "key": "field_5e1c0a7d3b912",
+                            "label": "Movimento",
+                            "name": "movimento",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": false,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "": "Nenhum",
+                                "neve": "Neve caindo",
+                                "petalas": "Pétalas caindo",
+                                "bolhas": "Bolhas subindo",
+                                "luzes": "Luzes subindo"
+                            },
+                            "default_value": false,
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "allow_in_bindings": false,
+                            "create_options": 0,
+                            "save_options": 0
                         }
                     ],
                     "min": "",
@@ -2833,5 +2886,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1797211535
+    "modified": 1797248941
 }

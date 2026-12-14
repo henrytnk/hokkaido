@@ -1,0 +1,136 @@
+{
+    "key": "group_5e1c0a7d3b910",
+    "title": "Topo da página",
+    "fields": [
+        {
+            "key": "field_5e1c0a7d3b906",
+            "label": "Imagem do topo",
+            "name": "capa",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Opcional. Desenho com fundo transparente (PNG ou WebP) ou foto larga. Sem imagem, o topo fica simples.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp,avif,gif",
+            "allow_in_bindings": false,
+            "min_width": 0,
+            "min_height": 0,
+            "min_size": 0,
+            "max_width": 0,
+            "max_height": 0,
+            "max_size": 0
+        },
+        {
+            "key": "field_5e1c0a7d3b907",
+            "label": "Cor de fundo do topo",
+            "name": "capa_cor",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Use uma cor clara, parecida com o fundo da imagem.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string",
+            "allow_in_bindings": false,
+            "custom_palette_source": "",
+            "palette_colors": "",
+            "show_color_wheel": true
+        },
+        {
+            "key": "field_5e1c0a7d3b909",
+            "label": "Movimento",
+            "name": "capa_movimento",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "": "Nenhum",
+                "neve": "Neve caindo",
+                "petalas": "Pétalas caindo",
+                "bolhas": "Bolhas subindo",
+                "luzes": "Luzes subindo"
+            },
+            "default_value": false,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "allow_in_bindings": false,
+            "create_options": 0,
+            "save_options": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "evento"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "grupo"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "galeria"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "jornal"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1797248940
+}

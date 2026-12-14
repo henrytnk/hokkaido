@@ -102,6 +102,8 @@ export type Section =
       layout: "hero";
       botoes: Button[] | false;
       imagem: Img | false | null;
+      imagem_clara?: boolean;
+      movimento?: Movement;
       evento: EventCard | null;
     })
   | (Base & {
@@ -157,16 +159,19 @@ type EntryBase = {
 };
 export type PageEntry = EntryBase & {
   type: "pagina";
-  fields: {
+  fields: Top & {
     mostrar_cabecalho?: boolean;
     titulo_ja?: string;
     introducao?: string;
   };
 };
+export type Movement = "" | "neve" | "petalas" | "bolhas" | "luzes";
+/** The picture, color and movement at the top of a page. */
+export type Top = { capa?: Img | false | null; capa_cor?: string; capa_movimento?: Movement };
 export type EventEntry = EntryBase &
   EventInfo & {
     type: "evento";
-    fields: {
+    fields: Top & {
       titulo_ja?: string;
       descricao?: string;
       destaques?: { nome: string; nome_ja: string; imagem: Img | false | null }[] | false;
@@ -176,12 +181,9 @@ export type EventEntry = EntryBase &
   };
 export type GroupEntry = EntryBase & {
   type: "grupo";
-  fields: {
+  fields: Top & {
     titulo_ja?: string;
     resumo?: string;
-    capa?: Img | false | null;
-    capa_cor?: string;
-    capa_neve?: boolean;
     encontros?: string;
     local?: string;
     descricao?: string;
@@ -192,7 +194,7 @@ export type GroupEntry = EntryBase & {
 };
 export type AlbumEntry = EntryBase & {
   type: "galeria";
-  fields: {
+  fields: Top & {
     titulo_ja?: string;
     ano?: string;
     resumo?: string;
@@ -201,7 +203,7 @@ export type AlbumEntry = EntryBase & {
 };
 export type PaperEntry = EntryBase & {
   type: "jornal";
-  fields: {
+  fields: Top & {
     numero?: string;
     mes?: string;
     pdf?: { url: string; name: string } | false | null;

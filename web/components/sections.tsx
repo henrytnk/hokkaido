@@ -4,6 +4,7 @@ import type { Img, Options, Section, SectionOf } from "@/lib/types";
 import { AlbumGrid, EventList, GroupList, PaperGrid } from "./cards";
 import { ContactList, Map } from "./chrome";
 import { ContactForm } from "./contact-form";
+import { Falling } from "./falling";
 import { Gallery } from "./gallery";
 import { HeadingText } from "./heading-text";
 import { Buttons, Link, MoreLink } from "./link";
@@ -59,14 +60,24 @@ function Hero({ s }: { s: SectionOf<"hero"> }) {
   return (
     <section
       id={s.ancora || undefined}
-      className={`relative isolate overflow-hidden ${s.imagem ? "tone-indigo" : "tone-neve"}`}
+      className={`relative isolate overflow-hidden ${s.imagem ? (s.imagem_clara ? "tone-ceu" : "tone-indigo") : "tone-neve"}`}
     >
       {s.imagem && (
         <>
-          <Image src={s.imagem.url} alt="" fill preload sizes="100vw" className="-z-10 object-cover" />
-          <div className="absolute inset-0 -z-10 bg-black/50" />
+          <Image
+            src={s.imagem.url}
+            alt=""
+            fill
+            preload
+            sizes="(min-width: 48rem) max(100vw, 117rem), 84rem"
+            className="-z-10 object-cover object-bottom"
+          />
+          {!s.imagem_clara && <div className="absolute inset-0 -z-10 bg-black/50" />}
         </>
       )}
+      <div className="absolute inset-0 -z-10">
+        <Falling kind={s.movimento} />
+      </div>
       <div className="wrap flex min-h-[min(calc(100svh-4.5rem),40rem)] justify-between gap-6 py-12 md:min-h-[min(calc(100svh-4.5rem),56rem)] md:py-16">
         <div className="flex min-w-0 flex-col justify-end">
           <h1 data-intro className="max-w-[12ch] text-display sm:max-w-[16ch]">

@@ -34,7 +34,7 @@ $image = function ( string $path, string $alt ) use ( $root ): int {
 	}
 	$id = wp_insert_attachment(
 		array(
-			'post_mime_type' => 'image/jpeg',
+			'post_mime_type' => wp_check_filetype( $path )['type'],
 			'post_title'     => $alt,
 			'post_status'    => 'inherit',
 		),
@@ -224,9 +224,9 @@ $seinenkai = $create( 'grupo', 'Seinenkai', 'seinenkai', array(
 	'resumo'    => 'Shimaenaga • Hokkaido Seinen',
 	'local'     => 'Rua Joaquim Távora, 605 - Vila Mariana - São Paulo / SP',
 	'contatos'  => array( array( 'nome' => 'Instagram', 'valor' => $instagram ) ),
-	'capa'      => $seinen_photos[0],
-	'capa_cor'  => '#EFF8FF',
-	'capa_neve' => 1,
+	'capa'           => $seinen_photos[0],
+	'capa_cor'       => '#EFF8FF',
+	'capa_movimento' => 'neve',
 	'eventos'   => $seinen_events,
 	'descricao' => '<h2>Oi, nós somos o Shimaenaga Seinen!</h2>'
 		. '<p>O Seinen Hokkaido nasceu em 2026 de uma vontade bem simples: reunir jovens que têm ligação com Hokkaido e querer estar mais perto da Associação Hokkaido.</p>'
@@ -335,6 +335,39 @@ $contact = $create( 'page', 'Contato', 'contato', array(
 		),
 	),
 ) );
+
+/* ---------- Page tops: drawings made for this site (sources in content/art) ---------- */
+$art = array();
+foreach ( array(
+	array( 'page', 'grupos', 'amigos', 'Shimaenaga, marimos, urso e raposa na neve, sob lanternas', '#EDF5FB', 'neve' ),
+	array( 'page', 'historia', 'navio', 'Navio a vapor no mar, com o sol ao fundo', '#EEF6F9', 'petalas' ),
+	array( 'page', 'centenario', 'tsuru', 'Tsurus de origami coloridos', '#FBF5EE', 'petalas' ),
+	array( 'page', 'contato', 'correio', 'Caixa de correio japonesa na neve, com cartas e um shimaenaga', '#EDF4FB', 'neve' ),
+	array( 'grupo', 'bailekai', 'bailekai', 'Dois grous-da-manchúria dançando', '#F4F3F6', 'neve' ),
+	array( 'grupo', 'escoteiro-hokkaido', 'escoteiro', 'Barraca, fogueira e raposa entre pinheiros com neve', '#F1F4F1', 'luzes' ),
+	array( 'grupo', 'hamanasu-kai', 'hamanasu', 'Ramo de hamanasu, a rosa de Hokkaido', '#FDF2F5', 'petalas' ),
+	array( 'grupo', 'higuma', 'higuma', 'Ursos-pardos na neve, um deles com um salmão', '#EDF4F8', 'neve' ),
+	array( 'grupo', 'karaoke-marimo', 'marimo', 'Marimos cantando ao microfone', '#E9F5F3', 'bolhas' ),
+	array( 'grupo', 'ishin', 'ishin', 'Onda do mar e um par de narukos', '#EDF5FA', 'bolhas' ),
+	array( 'evento', '32-festival-de-hokkaido', 'festival', 'Barraca de festival e lanternas japonesas', '#FCF4E8', 'luzes' ),
+	array( 'evento', 'tarde-de-board-games-2', 'jogos', 'Tabuleiro de go, dados, peões e peça de shogi', '#F8F3EB', '' ),
+	array( 'galeria', 'centenario-e-80-anos', 'tsuru', 'Tsurus de origami coloridos', '#FBF5EE', 'petalas' ),
+	array( 'galeria', 'chegada-do-yukidaruma', 'yukidaruma', 'Boneco de neve entre pinheiros', '#EAF3FB', 'neve' ),
+	array( 'galeria', 'exposicao-yukidaruma', 'yukidaruma-familia', 'Três bonecos de neve', '#EAF3FB', 'neve' ),
+) as list( $type, $slug, $drawing, $alt, $color, $movement ) ) {
+	$place           = get_page_by_path( $slug, OBJECT, $type );
+	$art[ $drawing ] = $art[ $drawing ] ?? $image( "topo/$drawing.webp", $alt );
+	if ( ! $place ) {
+		WP_CLI::error( "Página não encontrada: $slug" );
+	}
+	update_field( 'field_5e1c0a7d3b906', $art[ $drawing ], $place->ID );
+	update_field( 'field_5e1c0a7d3b907', $color, $place->ID );
+	update_field( 'field_5e1c0a7d3b909', $movement, $place->ID );
+}
+update_sub_field( array( 'secoes', 1, 'imagem' ), $image( 'topo/yotei.webp', '' ), $home );
+update_sub_field( array( 'secoes', 1, 'imagem_clara' ), 1, $home );
+update_sub_field( array( 'secoes', 1, 'movimento' ), 'neve', $home );
+/* ---------- End of page tops ---------- */
 
 /* ---------- Menus ---------- */
 $add = fn( int $menu, int $object, string $title, int $parent = 0 ) => wp_update_nav_menu_item( $menu, 0, array(

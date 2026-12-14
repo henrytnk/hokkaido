@@ -1,5 +1,5 @@
 import { contactHref, hasLink } from "@/lib/format";
-import type { AlbumEntry, Entry, EventEntry, GroupEntry, Options, PageEntry, PaperEntry } from "@/lib/types";
+import type { AlbumEntry, Entry, EventEntry, GroupEntry, Options, PageEntry, PaperEntry, Top } from "@/lib/types";
 import { Banner } from "./banner";
 import { Gallery } from "./gallery";
 import { HeadingText } from "./heading-text";
@@ -7,12 +7,15 @@ import { Link, solidButton } from "./link";
 import { Photo } from "./photo";
 import { Prose, Sections } from "./sections";
 
-type TitleText = { title: string; ja?: string; intro?: string };
-
-function TitleText({ title, ja, intro }: TitleText) {
-  return (
+/** The opening of every page: plain, or with the picture chosen in WordPress. */
+function Title({ title, ja, intro, top }: { title: string; ja?: string; intro?: string; top: Top }) {
+  const long = title.length > 34;
+  const text = (
     <>
-      <h1 data-intro className="max-w-[24ch] text-display break-words">
+      <h1
+        data-intro
+        className={`max-w-[24ch] break-words ${top.capa && long ? "text-[clamp(1.625rem,2.9vw,2.625rem)] leading-[1.18] tracking-[-0.025em]" : "text-display"}`}
+      >
         <HeadingText>{title}</HeadingText>
       </h1>
       {ja && (
@@ -27,13 +30,13 @@ function TitleText({ title, ja, intro }: TitleText) {
       )}
     </>
   );
+  if (!top.capa) return <header className="wrap pt-20 pb-14 md:pt-36 md:pb-20">{text}</header>;
+  return (
+    <Banner img={top.capa} color={top.capa_cor} movement={top.capa_movimento} big={title.length < 15}>
+      {text}
+    </Banner>
+  );
 }
-
-const Title = (text: TitleText) => (
-  <header className="wrap pt-20 pb-14 md:pt-36 md:pb-20">
-    <TitleText {...text} />
-  </header>
-);
 
 function Facts({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
@@ -50,17 +53,9 @@ function Facts({ rows }: { rows: [string, React.ReactNode][] }) {
   );
 }
 
-const Body = ({
-  children,
-  aside,
-  line = true,
-}: {
-  children: React.ReactNode;
-  aside: React.ReactNode;
-  line?: boolean;
-}) => (
+const Body = ({ children, aside }: { children: React.ReactNode; aside: React.ReactNode }) => (
   <div className="wrap">
-    <div className={`grid gap-x-10 gap-y-12 ${line ? "border-t border-line" : ""} py-14 md:py-24 lg:grid-cols-12`}>
+    <div className="grid gap-x-10 gap-y-12 border-t border-line py-14 md:py-24 lg:grid-cols-12">
       {aside && <aside className="lg:col-span-4">{aside}</aside>}
       <div className="max-w-2xl min-w-0 space-y-14 lg:col-span-8 lg:col-start-5">{children}</div>
     </div>
@@ -71,7 +66,7 @@ function Page({ e, o }: { e: PageEntry; o: Options }) {
   return (
     <>
       {e.fields.mostrar_cabecalho !== false ? (
-        <Title title={e.title} ja={e.fields.titulo_ja} intro={e.fields.introducao} />
+        <Title title={e.title} ja={e.fields.titulo_ja} intro={e.fields.introducao} top={e.fields} />
       ) : (
         e.sections[0]?.layout !== "hero" && <h1 className="sr-only">{e.title}</h1>
       )}
@@ -85,7 +80,7 @@ function Event({ e }: { e: EventEntry }) {
   const extras = e.fields.destaques || [];
   return (
     <>
-      <Title title={e.title} ja={e.fields.titulo_ja} intro={e.summary} />
+      <Title title={e.title} ja={e.fields.titulo_ja} intro={e.summary} top={e.fields} />
       <Body aside={e.image && <Photo img={e.image} sizes="24rem" className="w-full max-w-96" priority />}>
         {extras.length > 0 && (
           <ul className="grid gap-x-10 border-t border-line sm:grid-cols-2">
@@ -141,19 +136,11 @@ function Group({ e }: { e: GroupEntry }) {
       ];
     }),
   ];
-  const text = { title: e.title, ja: f.titulo_ja, intro: f.resumo };
   const aside = photos.length > 0 || facts.some(([, value]) => value);
   return (
     <>
-      {f.capa ? (
-        <Banner img={f.capa} color={f.capa_cor} snow={f.capa_neve}>
-          <TitleText {...text} />
-        </Banner>
-      ) : (
-        <Title {...text} />
-      )}
+      <Title title={e.title} ja={f.titulo_ja} intro={f.resumo} top={f} />
       <Body
-        line={!f.capa}
         aside={
           aside && (
             <div className="space-y-10 lg:sticky lg:top-28">
@@ -201,7 +188,7 @@ function Group({ e }: { e: GroupEntry }) {
 function Album({ e }: { e: AlbumEntry }) {
   return (
     <>
-      <Title title={e.title} ja={e.fields.titulo_ja} intro={e.fields.resumo} />
+      <Title title={e.title} ja={e.fields.titulo_ja} intro={e.fields.resumo} top={e.fields} />
       <div className="wrap">
         <div className="border-t border-line py-14 md:py-24">
           <Gallery photos={e.fields.fotos || []} />
@@ -214,7 +201,7 @@ function Album({ e }: { e: AlbumEntry }) {
 function Paper({ e }: { e: PaperEntry }) {
   return (
     <>
-      <Title title={e.title} intro={e.fields.mes} />
+      <Title title={e.title} intro={e.fields.mes} top={e.fields} />
       <div className="wrap">
         <div className="border-t border-line py-14 md:py-24">
           {e.fields.pdf && (

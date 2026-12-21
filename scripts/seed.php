@@ -132,11 +132,9 @@ update_option( 'blogdescription', '' );
 /* ---------- Images ---------- */
 $building = $image( 'geral/sede-fachada.jpg', 'Prédio de tijolos do Centro de Intercâmbio Brasil-Hokkaido' );
 $city     = $image( 'geral/hakodate-noite.jpg', 'Vista aérea de uma cidade de Hokkaido à beira-mar, ao anoitecer' );
-$door     = $image( 'grupos/seinenkai-eventos/11-hokkaido-matsuri/05.jpg', 'Grupo de jovens na entrada da Associação Hokkaido' );
+$door     = $image( 'geral/sede-noite.jpg', 'Entrada da Associação Hokkaido à noite' );
 $festa    = $image( 'eventos/32-festival-hokkaido.jpg', 'Cartaz do 32º Festival de Hokkaido' );
 $games    = $image( 'eventos/tarde-board-games.jpg', 'Cartaz da Tarde de Board Games' );
-$ishin_d  = $image( 'grupos/ishin-danca.jpg', 'Ishin Yosakoi Soran, 10 anos em 2013' );
-$ishin_g  = $image( 'grupos/ishin-grupo.jpg', 'Integrantes do grupo Ishin em pose de dança' );
 wp_update_post( array( 'ID' => $city, 'post_excerpt' => '日本北海道 Província de Hokkaido - Japão' ) );
 wp_update_post( array( 'ID' => $door, 'post_excerpt' => 'Associação Hokkaido - Brasil' ) );
 
@@ -215,13 +213,18 @@ set_post_thumbnail( $id, $tohoku );
 /* ---------- Groups, in the order of the old menu ---------- */
 $soon   = '<p>Ops! Página em construção. Desculpe o transtorno.</p>';
 $groups = array(
-	$create( 'grupo', '«Bailekai do Hokkaido»', 'bailekai', array(
+	$create( 'grupo', 'Bailekai do Hokkaido', 'bailekai', array(
 		'titulo_cartao' => 'Bailekai',
+		'capa'          => $image( 'grupos/bailekai-baile.jpg', 'Casais dançando no salão da Associação Hokkaido durante o Bailekai' ),
+		'capa_cor'      => '#F4F3F6',
 		'descricao'     => '<p>A Associação Hokkaido promove todos os meses o seu baile. Os bailes sempre acontecem aos sábados, das 18:00 hs às 23:00 hs. As datas dos bailes serão publicadas neste site, como também no site do Bailekai: <a href="https://www.bailekai.com.br/">www.bailekai.com.br</a></p><h2>Informações e reservas:</h2><p>Marina Suenaga: <a href="https://wa.me/5511998705403">99870-5403</a> (WhatsApp)<br>Nancy Yamashita: <a href="tel:+551155232254">5523-2254</a> (após 19:00 hs)<br>Hokkaido: <a href="tel:+551150846422">5084-6422</a></p><p>Google: digite bailekai</p><p>Fan Page Curtir: Bailekai</p>',
 	), 1 ),
 	// Text and photos from instagram.com/gehokkaido.
 	$create( 'grupo', 'Escoteiro Hokkaido', 'escoteiro-hokkaido', array(
 		'resumo'    => 'Grupo Escoteiro Hokkaido',
+		'capa'           => $image( 'topo/escoteiro-logo.png', 'Logo do Grupo Escoteiro Hokkaido' ),
+		'capa_cor'       => '#F1F4F1',
+		'capa_movimento' => 'luzes',
 		'encontros' => 'Atividades aos sábados das 15h às 18h',
 		'local'     => 'Rua Joaquim Távora, 605 - Vila Mariana - São Paulo / SP',
 		'contatos'  => array(
@@ -248,9 +251,18 @@ $groups = array(
 	$create( 'grupo', 'Hokkaido Karaokê Marimo', 'karaoke-marimo', array( 'descricao' => $soon ), 5, 'draft' ),
 	$create( 'grupo', 'Ishin Yosakoi Soran', 'ishin', array(
 		'titulo_cartao' => 'IshinYosakoi Soran',
-		'resumo'        => 'Por Ishin',
-		'descricao'     => '<h2>O que é Yosakoi Soran?</h2><p>O Yosakoi Soran pode apresentar arranjos livres, mas precisa ser baseada em uma melodia específica. A música pode ser de qualquer tipo: pop, dance, rock, samba, etc.Yosakoi significa "Yoru ni koi" (venha de noite). É uma dança tradicional da província de Kochi, muito animada e empolgante. Em 1992, um grupo de universitários ficou tão impressionado com a dança que acabou levando essa tradição para Hokkaido. Ali, eles misturaram o Yosakoi com o Soran-bushi, uma dança que simboliza os costumes dos pescadores. Todo esse trabalho rendeu frutos: hoje, o Festival de Yosakoi Soran é o principal evento de verão de Hokkaido, reunindo 330 equipes com mais de 44 mil dançarinos na capital Sapporo! Em 2003, ocorreu o 1o. Festival de Yosakoi Soran no Brasil, contando com a participação de 12 grupos.</p><h3>O Naruko</h3><p>Uma das características mais comuns da dança é o uso de um "chocalho" de madeira chamado Naruko</p><h3>Coreografia e Vestimentas</h3><p>Cada grupo elabora sua coreografia e vestimentas de forma criativa. Muitos utilizam-se dos famosos trajes japoneses, os "happis".</p><p>Site da Associação Yosakoi Soran do Brasil: www.yosakoisoran.org.br</p><h2>Sobre o grupo Ishin</h2><p>Ishin significa "um só coração". O grupo Ishin é composto, desde 2002, por jovens de diversas entidades de São Paulo, mas que incorporam este espírito tendo um objetivo comum: compartilhar a arte e a cultura japonesa por meio do Yosakoi Soran.</p><p>Para tanto o grupo preza por elementos tradicionais de Yosakoi Soran, sempre acompanhado de movimentos firmes e ritmos vibrantes. E com mais de cinqüenta apresentações, vem conseguindo sempre com muita alegria, fortalecer os laços de amizade e aproximar os jovens à cultura japonesa.</p><h3>==== Treinos 2009 ====</h3><p>Detalhes:<br>Horários:<br>Sextas - 19h às 22h (no Hokkaido)<br>Sábados - 14h às 18h (confirmar local por email)</p><p>Locais de ensaio:<br>Centro de Intercâmbio Brasil - Hokkaido:<br>R. Joaquim Távora, 605 -Vila Mariana<br>São Paulo - prox Metro Ana Rosa</p><p>BUNKYO: Sociedade Brasileira de Cultura Japonesa e de Assistência Social:<br>Rua São Joaquim, 381 - Liberdade<br>São Paulo - Prox Metro São Joaquim</p><p>Contato: <a href="mailto:grupo.ishin@gmail.com">grupo.ishin@gmail.com</a><br>ps: Antes de ir conhecer o grupo no treino, entre em contato por email. As vezes o local e horário do treino são alterados devido a apresentações.</p><p>Blog: <a href="https://grupoishin.wordpress.com/">http://grupoishin.wordpress.com/</a></p><p>Comunidade no Orkut</p>',
-		'fotos'         => array( $ishin_d, $ishin_g ),
+		'capa'           => $image( 'topo/ishin-logo.png', 'Logo do grupo Ishin Yosakoi Soran' ),
+		'capa_cor'       => '#EDF5FA',
+		'capa_movimento' => 'bolhas',
+		'descricao'     => '<h2>O que é Yosakoi Soran?</h2><p>O Yosakoi Soran pode apresentar arranjos livres, mas precisa ser baseada em uma melodia específica. A música pode ser de qualquer tipo: pop, dance, rock, samba, etc.Yosakoi significa "Yoru ni koi" (venha de noite). É uma dança tradicional da província de Kochi, muito animada e empolgante. Em 1992, um grupo de universitários ficou tão impressionado com a dança que acabou levando essa tradição para Hokkaido. Ali, eles misturaram o Yosakoi com o Soran-bushi, uma dança que simboliza os costumes dos pescadores. Todo esse trabalho rendeu frutos: hoje, o Festival de Yosakoi Soran é o principal evento de verão de Hokkaido, reunindo 330 equipes com mais de 44 mil dançarinos na capital Sapporo! Em 2003, ocorreu o 1o. Festival de Yosakoi Soran no Brasil, contando com a participação de 12 grupos.</p><h3>O Naruko</h3><p>Uma das características mais comuns da dança é o uso de um "chocalho" de madeira chamado Naruko</p><h3>Coreografia e Vestimentas</h3><p>Cada grupo elabora sua coreografia e vestimentas de forma criativa. Muitos utilizam-se dos famosos trajes japoneses, os "happis".</p><p>Site da Associação Yosakoi Soran do Brasil: www.yosakoisoran.org.br</p><h2>Sobre o grupo Ishin</h2><p>Ishin significa "um só coração". O grupo Ishin é composto, desde 2002, por jovens de diversas entidades de São Paulo, mas que incorporam este espírito tendo um objetivo comum: compartilhar a arte e a cultura japonesa por meio do Yosakoi Soran.</p><p>Para tanto o grupo preza por elementos tradicionais de Yosakoi Soran, sempre acompanhado de movimentos firmes e ritmos vibrantes. E com mais de cinqüenta apresentações, vem conseguindo sempre com muita alegria, fortalecer os laços de amizade e aproximar os jovens à cultura japonesa.</p><h3>==== Treinos 2009 ====</h3><p>Detalhes:<br>Horários:<br>Sextas - 19h às 22h (no Hokkaido)<br>Sábados - 14h às 18h (confirmar local por email)</p><p>Locais de ensaio:<br>Centro de Intercâmbio Brasil - Hokkaido:<br>R. Joaquim Távora, 605 -Vila Mariana<br>São Paulo - prox Metro Ana Rosa</p><p>BUNKYO: Sociedade Brasileira de Cultura Japonesa e de Assistência Social:<br>Rua São Joaquim, 381 - Liberdade<br>São Paulo - Prox Metro São Joaquim</p><p>Contato: <a href="mailto:grupo.ishin@gmail.com">grupo.ishin@gmail.com</a><br>ps: Antes de ir conhecer o grupo no treino, entre em contato por email. As vezes o local e horário do treino são alterados devido a apresentações.</p>',
+		// Photos from instagram.com/ishin_yosakoi_soran.
+		'fotos'         => array(
+			$image( 'grupos/ishin/01.jpg', 'Integrante do Ishin dançando no desfile dos 130 anos de amizade entre Brasil e Japão' ),
+			$image( 'grupos/ishin/02.jpg', 'Grupo Ishin no 20º Bunka Matsuri' ),
+			$image( 'grupos/ishin/03.jpg', 'Integrante do Ishin dançando na celebração dos 70 anos da Aliança Brasil-Japão' ),
+			$image( 'grupos/ishin/04.jpg', 'Grupo Ishin se apresentando no palco' ),
+		),
+		'contatos'      => array( array( 'nome' => 'Instagram', 'valor' => 'https://www.instagram.com/ishin_yosakoi_soran/' ) ),
 	), 6 ),
 );
 
@@ -381,7 +393,7 @@ $home = $create( 'page', 'Home', 'inicio', array(
 		array(
 			'acf_fc_layout'  => 'hero',
 			'titulo'         => $assoc,
-			'ja'             => '日本北海道',
+			'ja'             => '北海道協会',
 			'mostrar_evento' => 1,
 			'botoes'         => array( array( 'link' => $link( 'Acesse nosso Facebook', $facebook ), 'estilo' => 'contorno' ) ),
 		),
@@ -462,11 +474,8 @@ foreach ( array(
 	array( 'page', 'historia', 'navio', 'Navio a vapor no mar, com o sol ao fundo', '#EEF6F9', 'petalas' ),
 	array( 'page', 'centenario', 'tsuru', 'Tsurus de origami coloridos', '#FBF5EE', 'petalas' ),
 	array( 'page', 'contato', 'correio', 'Caixa de correio japonesa na neve, com cartas e um shimaenaga', '#EDF4FB', 'neve' ),
-	array( 'grupo', 'bailekai', 'bailekai', 'Dois grous-da-manchúria dançando', '#F4F3F6', 'neve' ),
-	array( 'grupo', 'escoteiro-hokkaido', 'escoteiro', 'Barraca, fogueira e raposa entre pinheiros com neve', '#F1F4F1', 'luzes' ),
 	array( 'grupo', 'hamanasu-kai', 'hamanasu', 'Ramo de hamanasu, a rosa de Hokkaido', '#FDF2F5', 'petalas' ),
 	array( 'grupo', 'karaoke-marimo', 'marimo', 'Marimos cantando ao microfone', '#E9F5F3', 'bolhas' ),
-	array( 'grupo', 'ishin', 'ishin', 'Onda do mar e um par de narukos', '#EDF5FA', 'bolhas' ),
 	array( 'evento', '32-festival-de-hokkaido', 'festival', 'Barraca de festival e lanternas japonesas', '#FCF4E8', 'luzes' ),
 	array( 'evento', 'tarde-de-board-games-2', 'jogos', 'Tabuleiro de go, dados, peões e peça de shogi', '#F8F3EB', '' ),
 	array( 'galeria', 'centenario-e-80-anos', 'tsuru', 'Tsurus de origami coloridos', '#FBF5EE', 'petalas' ),

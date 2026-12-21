@@ -10,7 +10,7 @@ import { HeadingText } from "./heading-text";
 import { InstagramFeed } from "./instagram";
 import { Buttons, Link, MoreLink } from "./link";
 import { Photo } from "./photo";
-import { Seal } from "./star";
+import { Star } from "./star";
 
 const Lines = ({ text }: { text: string }) =>
   text.split(/\r?\n/).map((line, i) => (
@@ -166,7 +166,7 @@ function Hero({ s }: { s: SectionOf<"hero"> }) {
               {s.ja}
             </p>
             <div data-intro>
-              <Seal className="size-[min(6svh,8vw,4rem)]" />
+              <Star tile className="size-[min(6svh,8vw,4rem)]" />
             </div>
           </div>
         )}

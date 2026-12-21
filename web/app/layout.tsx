@@ -2,14 +2,22 @@ import type { Metadata, Viewport } from "next";
 import { Shippori_Mincho, Zen_Kaku_Gothic_New } from "next/font/google";
 import { draftMode } from "next/headers";
 import { leavePreview } from "./actions";
-import { Footer, Header } from "@/components/chrome";
+import { Footer, Header, WhatsApp } from "@/components/chrome";
 import { Motion } from "@/components/motion";
 import { themeCss } from "@/lib/theme";
 import { getSite, SITE_URL } from "@/lib/wp";
 import "./globals.css";
 
-const mincho = Shippori_Mincho({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-mincho" });
-const gothic = Zen_Kaku_Gothic_New({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-gothic" });
+const mincho = Shippori_Mincho({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-mincho",
+});
+const gothic = Zen_Kaku_Gothic_New({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-gothic",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const { options: o } = await getSite();
@@ -52,7 +60,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     sameAs: (o.redes || []).map((r) => r.url),
   };
   return (
-    <html lang="pt-BR" className={`${mincho.variable} ${gothic.variable}`} suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      className={`${mincho.variable} ${gothic.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss(o) }} />
         <script
@@ -62,7 +74,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body>
@@ -86,6 +100,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Header site={site} />
         <main id="conteudo">{children}</main>
         <Footer site={site} />
+        <WhatsApp number={site.options.whatsapp} />
         <Motion />
       </body>
     </html>

@@ -156,12 +156,12 @@ function Hero({ s }: { s: SectionOf<"hero"> }) {
         {s.ja && (
           <div
             data-drift
-            className="flex shrink-0 flex-col items-center justify-between gap-8"
+            className="flex shrink-0 flex-col items-center justify-between gap-8 pb-10"
           >
             <p
               lang="ja"
               data-intro
-              className="vertical text-[min(12.5svh,15vw,8.5rem)] leading-none tracking-[0.06em] whitespace-nowrap"
+              className="vertical text-[min(11svh,15vw,8.5rem)] leading-none tracking-[0.06em] whitespace-nowrap"
             >
               {s.ja}
             </p>

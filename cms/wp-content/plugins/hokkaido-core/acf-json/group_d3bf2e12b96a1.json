@@ -256,6 +256,27 @@
             "append": ""
         },
         {
+            "key": "field_5e1c0a7d3b950",
+            "label": "WhatsApp",
+            "name": "whatsapp",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Número do botão de WhatsApp no canto da tela, com DDD. Deixe vazio para esconder o botão.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "allow_in_bindings": false,
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "+55 11 96620-0465",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_5bbd6c67b7f72",
             "label": "E-mail",
             "name": "email",
@@ -1003,5 +1024,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1797211535
+    "modified": 1797866194
 }

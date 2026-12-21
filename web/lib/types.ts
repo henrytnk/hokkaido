@@ -27,6 +27,7 @@ export type Options = {
   cep?: string;
   metro?: string;
   telefone?: string;
+  whatsapp?: string;
   email?: string;
   mapa_url?: string;
   redes?: { rede: string; url: string }[] | false;

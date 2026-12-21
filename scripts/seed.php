@@ -97,6 +97,7 @@ $options  = array(
 	'cidade'        => 'São Paulo - SP',
 	'cep'           => '04015-001',
 	'telefone'      => '11 - 5084-6422',
+	'whatsapp'      => '+55 11 96620-0465',
 	'email'         => 'hokkaido.org.sp@gmail.com',
 	'redes'         => array( array( 'rede' => 'facebook', 'url' => $facebook ), array( 'rede' => 'instagram', 'url' => $insta_url ) ),
 	'cor_indigo'    => '#14284B',

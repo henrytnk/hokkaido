@@ -111,7 +111,7 @@ $options  = array(
 	'rodape_itens'  => array(
 		array( 'rotulo' => 'Local:', 'texto' => 'Rua Joaquim Távora, 605 - São Paulo - SP', 'url' => '' ),
 		array( 'rotulo' => 'E-mail:', 'texto' => 'hokkaido.org.sp@gmail.com', 'url' => 'hokkaido.org.sp@gmail.com' ),
-		array( 'rotulo' => 'Facebook:', 'texto' => 'https://pt-br.facebook.com', 'url' => $facebook ),
+		array( 'rotulo' => 'Facebook:', 'texto' => 'facebook.com/hokkaido.br', 'url' => $facebook ),
 		array( 'rotulo' => 'Instagram:', 'texto' => '@hokkaido_br', 'url' => $insta_url ),
 		array( 'rotulo' => 'Eventos:', 'texto' => 'linkme.bio/hokkaidoeventos', 'url' => $events_url ),
 		array( 'rotulo' => 'Telefone:', 'texto' => '5084-6422', 'url' => '5084-6422' ),
@@ -460,7 +460,7 @@ $contact = $create( 'page', 'Contato', 'contato', array(
 		array(
 			'acf_fc_layout' => 'texto_imagem',
 			'titulo'        => 'Endereço',
-			'conteudo'      => '<p>Rua Joaquim Távora, 605<br>Vila Mariana<br>CEP: 04015-001<br>São Paulo - SP BRASIL<br>Fone: <a href="tel:+551150846422">11 - 5084-6422</a></p><p>Facebook: <a href="' . $facebook . '">https://pt-br.facebook.com</a><br>Instagram: <a href="' . $insta_url . '">@hokkaido_br</a><br>Eventos: <a href="' . $events_url . '">linkme.bio/hokkaidoeventos</a><br>E-mail: <a href="mailto:hokkaido.org.sp@gmail.com">hokkaido.org.sp@gmail.com</a></p>',
+			'conteudo'      => '<p>Rua Joaquim Távora, 605<br>Vila Mariana<br>CEP: 04015-001<br>São Paulo - SP BRASIL<br>Fone: <a href="tel:+551150846422">11 - 5084-6422</a></p><p>Facebook: <a href="' . $facebook . '">facebook.com/hokkaido.br</a><br>Instagram: <a href="' . $insta_url . '">@hokkaido_br</a><br>Eventos: <a href="' . $events_url . '">linkme.bio/hokkaidoeventos</a><br>E-mail: <a href="mailto:hokkaido.org.sp@gmail.com">hokkaido.org.sp@gmail.com</a></p>',
 			'imagens'       => array( $building ),
 			'lado'          => 'direita',
 			'fundo'         => 'neve',

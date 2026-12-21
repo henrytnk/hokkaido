@@ -51,7 +51,7 @@ export function Map({ o, className = "" }: { o: Options; className?: string }) {
       src={`https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`}
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
-      className={`block w-full border-0 bg-line grayscale ${className}`}
+      className={`block w-full border-0 bg-line ${className}`}
     />
   );
 }

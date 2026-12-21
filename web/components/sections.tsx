@@ -19,8 +19,19 @@ const Lines = ({ text }: { text: string }) =>
     </span>
   ));
 
-export function Prose({ html, className = "" }: { html: string; className?: string }) {
-  return <div className={`rich ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
+export function Prose({
+  html,
+  className = "",
+}: {
+  html: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`rich ${className}`}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
 }
 
 /** Shared frame: a thin line, the title on the left and the content on the right. */
@@ -38,11 +49,17 @@ function Frame({
 }) {
   const heading = Boolean(s.titulo || s.texto || s.ja);
   return (
-    <section id={s.ancora || undefined} className={`tone-${s.fundo || "neve"} scroll-mt-18`}>
+    <section
+      id={s.ancora || undefined}
+      className={`tone-${s.fundo || "neve"} scroll-mt-18`}
+    >
       <div className="wrap">
         <div className="grid gap-x-10 gap-y-12 border-t border-line py-16 md:py-28 lg:grid-cols-12">
           {heading && (
-            <div data-reveal className={children && !full ? "lg:col-span-4" : "lg:col-span-8"}>
+            <div
+              data-reveal
+              className={children && !full ? "lg:col-span-4" : "lg:col-span-8"}
+            >
               {s.ja && (
                 <p lang="ja" className="mb-3 font-ja text-lg text-muted">
                   {s.ja}
@@ -69,7 +86,11 @@ function Frame({
   );
 }
 
-const focus = { esquerda: "object-[33%_50%]", centro: "object-center", direita: "object-[67%_50%]" };
+const focus = {
+  esquerda: "object-[33%_50%]",
+  centro: "object-center",
+  direita: "object-[67%_50%]",
+};
 
 function Hero({ s }: { s: SectionOf<"hero"> }) {
   const e = s.evento;
@@ -81,7 +102,10 @@ function Hero({ s }: { s: SectionOf<"hero"> }) {
       {s.imagem && (
         <>
           {/* Taller than the section, so it can slide without showing an edge. */}
-          <div data-parallax className="absolute inset-x-0 -top-[16%] bottom-0 -z-10">
+          <div
+            data-parallax
+            className="absolute inset-x-0 -top-[16%] bottom-0 -z-10"
+          >
             <Image
               src={s.imagem.url}
               alt=""
@@ -91,7 +115,9 @@ function Hero({ s }: { s: SectionOf<"hero"> }) {
               className={`object-cover ${s.imagem_clara ? "object-bottom" : focus[s.imagem_foco || "centro"]}`}
             />
           </div>
-          {!s.imagem_clara && <div className="photo-shade absolute inset-0 -z-10" />}
+          {!s.imagem_clara && (
+            <div className="photo-shade absolute inset-0 -z-10" />
+          )}
         </>
       )}
       <div className="absolute inset-0 -z-10">
@@ -121,12 +147,17 @@ function Hero({ s }: { s: SectionOf<"hero"> }) {
               <time dateTime={e.start} className="shrink-0 text-muted">
                 {day(e.start)} {month(e.start)}
               </time>
-              <span className="font-medium transition-colors duration-300 group-hover:text-accent">{e.title}</span>
+              <span className="font-medium transition-colors duration-300 group-hover:text-accent">
+                {e.title}
+              </span>
             </Link>
           )}
         </div>
         {s.ja && (
-          <div data-drift className="flex shrink-0 flex-col items-center justify-between gap-8">
+          <div
+            data-drift
+            className="flex shrink-0 flex-col items-center justify-between gap-8"
+          >
             <p
               lang="ja"
               data-intro
@@ -160,10 +191,16 @@ function TextImage({ s }: { s: SectionOf<"texto_imagem"> }) {
   const images = s.imagens || [];
   const left = s.lado === "esquerda";
   return (
-    <section id={s.ancora || undefined} className={`tone-${s.fundo || "neve"} scroll-mt-18`}>
+    <section
+      id={s.ancora || undefined}
+      className={`tone-${s.fundo || "neve"} scroll-mt-18`}
+    >
       <div className="wrap">
         <div className="grid items-start gap-x-10 gap-y-12 border-t border-line py-16 md:py-28 lg:grid-cols-12">
-          <div data-reveal className={`lg:col-span-5 ${left ? "lg:order-2 lg:col-start-8" : ""}`}>
+          <div
+            data-reveal
+            className={`lg:col-span-5 ${left ? "lg:order-2 lg:col-start-8" : ""}`}
+          >
             {s.ja && (
               <p lang="ja" className="mb-3 font-ja text-lg text-muted">
                 {s.ja}
@@ -178,9 +215,17 @@ function TextImage({ s }: { s: SectionOf<"texto_imagem"> }) {
             <MoreLink link={s.link} className="mt-8" />
           </div>
           {images.length > 0 && (
-            <div data-reveal className={`grid gap-6 lg:col-span-6 ${left ? "" : "lg:col-start-7"}`}>
+            <div
+              data-reveal
+              className={`grid gap-6 lg:col-span-6 ${left ? "" : "lg:col-start-7"}`}
+            >
               {images.map((img) => (
-                <Photo key={img.url} img={img} sizes="(min-width: 64rem) 40rem, 100vw" className="w-full" />
+                <Photo
+                  key={img.url}
+                  img={img}
+                  sizes="(min-width: 64rem) 40rem, 100vw"
+                  className="w-full"
+                />
               ))}
             </div>
           )}
@@ -195,11 +240,17 @@ function LongText({ s }: { s: SectionOf<"texto"> }) {
   return (
     <Frame s={s}>
       {s.sumario && headings.length > 1 && (
-        <nav aria-label={`Sumário: ${s.titulo}`} className="mb-14 max-w-2xl border-t border-line">
+        <nav
+          aria-label={`Sumário: ${s.titulo}`}
+          className="mb-14 max-w-2xl border-t border-line"
+        >
           <ol>
             {headings.map((h) => (
               <li key={h.id} className="border-b border-line">
-                <a href={`#${h.id}`} className="block py-3 transition-colors duration-300 hover:text-accent">
+                <a
+                  href={`#${h.id}`}
+                  className="block py-3 transition-colors duration-300 hover:text-accent"
+                >
                   {h.text}
                 </a>
               </li>
@@ -228,7 +279,13 @@ function Timeline({ s }: { s: SectionOf<"linha_do_tempo"> }) {
                 <HeadingText>{m.titulo}</HeadingText>
               </h3>
               <p className="mt-3 max-w-xl text-muted">{m.texto}</p>
-              {m.imagem && <Photo img={m.imagem} sizes="20rem" className="mt-6 w-full max-w-80" />}
+              {m.imagem && (
+                <Photo
+                  img={m.imagem}
+                  sizes="20rem"
+                  className="mt-6 w-full max-w-80"
+                />
+              )}
             </div>
           </li>
         ))}
@@ -240,7 +297,10 @@ function Timeline({ s }: { s: SectionOf<"linha_do_tempo"> }) {
 
 function Table({ s }: { s: SectionOf<"tabela"> }) {
   const columns = s.colunas || [];
-  const keys = (["c1", "c2", "c3", "c4", "c5"] as const).slice(0, columns.length || 3);
+  const keys = (["c1", "c2", "c3", "c4", "c5"] as const).slice(
+    0,
+    columns.length || 3,
+  );
   return (
     <Frame s={s}>
       <div
@@ -254,7 +314,11 @@ function Table({ s }: { s: SectionOf<"tabela"> }) {
             <thead>
               <tr className="border-b border-fg">
                 {columns.map((c) => (
-                  <th key={c.nome} scope="col" className="py-4 pr-6 align-bottom leading-snug font-medium">
+                  <th
+                    key={c.nome}
+                    scope="col"
+                    className="py-4 pr-6 align-bottom leading-snug font-medium"
+                  >
                     {c.nome}
                   </th>
                 ))}
@@ -302,7 +366,12 @@ export function Instagram({ s }: { s: SectionOf<"instagram"> }) {
         <ul data-reveal className={`grid gap-1.5 md:gap-3 ${threeRows}`}>
           {posts.map((post) => (
             <li key={post.endereco}>
-              <a href={post.endereco} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden">
+              <a
+                href={post.endereco}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block overflow-hidden"
+              >
                 {post.imagem && (
                   <Photo
                     img={post.imagem}
@@ -318,7 +387,11 @@ export function Instagram({ s }: { s: SectionOf<"instagram"> }) {
         <InstagramFeed key={user} user={user} />
       )}
       <MoreLink
-        link={{ url: `https://www.instagram.com/${user}/`, title: `@${user}`, target: "_blank" }}
+        link={{
+          url: `https://www.instagram.com/${user}/`,
+          title: `@${user}`,
+          target: "_blank",
+        }}
         className="mt-10"
       />
     </Frame>
@@ -333,7 +406,9 @@ function Contact({ s, o }: { s: SectionOf<"contato">; o: Options }) {
         {s.mapa && <Map o={o} className="h-96" />}
         {s.formulario && (
           <ContactForm
-            subjects={(o.form_assuntos || []).map((a) => a.nome).filter(Boolean)}
+            subjects={(o.form_assuntos || [])
+              .map((a) => a.nome)
+              .filter(Boolean)}
             success={o.form_sucesso || "Mensagem enviada. Obrigado!"}
             privacy={o.form_privacidade ?? ""}
           />
@@ -349,8 +424,16 @@ function Figures({ photos }: { photos: Img[] }) {
     <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
       {photos.map((p) => (
         <figure key={p.url} data-reveal>
-          <Photo img={p} sizes="(min-width: 48rem) 38rem, 100vw" className="aspect-[16/10] w-full object-cover" />
-          {p.caption && <figcaption className="mt-4 leading-relaxed">{p.caption}</figcaption>}
+          <Photo
+            img={p}
+            sizes="(min-width: 48rem) 38rem, 100vw"
+            className="aspect-[16/10] w-full object-cover"
+          />
+          {p.caption && (
+            <figcaption className="mt-4 leading-relaxed">
+              {p.caption}
+            </figcaption>
+          )}
         </figure>
       ))}
     </div>
@@ -392,7 +475,7 @@ function One({ s, o }: { s: Section; o: Options }) {
       return <Events s={s} />;
     case "grupos":
       return (
-        <Frame s={s}>
+        <Frame s={s} full wide>
           <GroupList groups={s.itens} />
           <MoreLink link={s.link} className="mt-10" />
         </Frame>
@@ -415,7 +498,11 @@ function One({ s, o }: { s: Section; o: Options }) {
     case "fotos":
       return (
         <Frame s={s} wide>
-          {s.formato === "legenda" ? <Figures photos={s.fotos || []} /> : <Gallery photos={s.fotos || []} />}
+          {s.formato === "legenda" ? (
+            <Figures photos={s.fotos || []} />
+          ) : (
+            <Gallery photos={s.fotos || []} />
+          )}
           <MoreLink link={s.link} className="mt-14" />
         </Frame>
       );
@@ -442,6 +529,12 @@ function One({ s, o }: { s: Section; o: Options }) {
   }
 }
 
-export function Sections({ sections, options }: { sections: Section[]; options: Options }) {
+export function Sections({
+  sections,
+  options,
+}: {
+  sections: Section[];
+  options: Options;
+}) {
   return sections.map((s, i) => <One key={i} s={s} o={options} />);
 }

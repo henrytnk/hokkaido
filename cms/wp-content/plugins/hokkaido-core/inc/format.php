@@ -87,6 +87,8 @@ function hokkaido_card( WP_Post $post ): array {
 		case 'grupo':
 			$card += array(
 				'summary' => (string) ( $f['resumo'] ?? '' ),
+				'art'     => hokkaido_image( $f['capa'] ?? 0 ),
+				'color'   => (string) ( $f['capa_cor'] ?? '' ),
 			);
 			break;
 		case 'galeria':

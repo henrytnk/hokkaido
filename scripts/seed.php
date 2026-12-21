@@ -87,6 +87,8 @@ $link = fn( string $title, string $url ) => array(
 // Every text below is copied word for word from the previous website, spelling included.
 $assoc    = 'Associação Hokkaido de Cultura e Assistência';
 $facebook = 'https://www.facebook.com/hokkaido.br';
+$insta_url  = 'https://www.instagram.com/hokkaido_br/';
+$events_url = 'https://linkme.bio/hokkaidoeventos';
 $options  = array(
 	'nome'          => $assoc,
 	'nome_curto'    => 'Associação Hokkaido',
@@ -96,7 +98,7 @@ $options  = array(
 	'cep'           => '04015-001',
 	'telefone'      => '11 - 5084-6422',
 	'email'         => 'hokkaido.org.sp@gmail.com',
-	'redes'         => array( array( 'rede' => 'facebook', 'url' => $facebook ) ),
+	'redes'         => array( array( 'rede' => 'facebook', 'url' => $facebook ), array( 'rede' => 'instagram', 'url' => $insta_url ) ),
 	'cor_indigo'    => '#14284B',
 	'cor_vermelho'  => '#C8202F',
 	'cor_neve'      => '#FFFFFF',
@@ -109,6 +111,8 @@ $options  = array(
 		array( 'rotulo' => 'Local:', 'texto' => 'Rua Joaquim Távora, 605 - São Paulo - SP', 'url' => '' ),
 		array( 'rotulo' => 'E-mail:', 'texto' => 'hokkaido.org.sp@gmail.com', 'url' => 'hokkaido.org.sp@gmail.com' ),
 		array( 'rotulo' => 'Facebook:', 'texto' => 'https://pt-br.facebook.com', 'url' => $facebook ),
+		array( 'rotulo' => 'Instagram:', 'texto' => '@hokkaido_br', 'url' => $insta_url ),
+		array( 'rotulo' => 'Eventos:', 'texto' => 'linkme.bio/hokkaidoeventos', 'url' => $events_url ),
 		array( 'rotulo' => 'Telefone:', 'texto' => '5084-6422', 'url' => '5084-6422' ),
 	),
 	'rodape_mapa'   => 1,
@@ -163,6 +167,51 @@ $id = $create( 'evento', 'TARDE DE BOARD GAMES', 'tarde-de-board-games-2', array
 ) );
 set_post_thumbnail( $id, $games );
 
+/* ---------- 2026 events, from instagram.com/hokkaido_br and instagram.com/gehokkaido ---------- */
+$ainu = $image( 'eventos/workshop-ainu.jpg', 'Cartaz do Workshop da Cultura Ainu' );
+$id   = $create( 'evento', 'WORKSHOP DA CULTURA AINU', 'workshop-da-cultura-ainu', array(
+	'data_inicio' => '20260627',
+	'hora_inicio' => '14:00:00',
+	'hora_fim'    => '18:00:00',
+	'local'       => 'Associação Hokkaido, Rua Joaquim Távora, 605',
+	'entrada'     => 'R$ 30,00',
+	'resumo'      => "27 de junho (sábado)\nDas 14h às 18h",
+	'descricao'   => '<p>Você conhece a cultura Ainu, povo indígena originário de Hokkaido, no norte do Japão?</p><p>A Associação Hokkaido convida todos para uma tarde especial de imersão cultural, com bate-papo, workshop artístico, dança tradicional Ainu e coffee break!</p><h2>Programação:</h2><ul><li>Bate-papo sobre a cultura Ainu</li><li>Coffee Break</li><li>Workshop de pintura de padrões Ainu em camiseta ou tecido</li><li>Dança tradicional Ainu</li></ul><p>Inscrição: R$ 30,00<br>Vagas limitadas!</p><p>Traga toda sua família e venha conhecer mais sobre essa rica cultura ancestral!</p>',
+) );
+set_post_thumbnail( $id, $ainu );
+$fj = $image( 'eventos/27-festival-do-japao.jpg', 'Cartaz do estande da Associação Hokkaido no 27º Festival do Japão' );
+$id = $create( 'evento', '27º FESTIVAL DO JAPÃO', '27-festival-do-japao', array(
+	'data_inicio' => '20260710',
+	'data_fim'    => '20260712',
+	'local'       => 'São Paulo Expo - Rod. dos Imigrantes, 1,5 km - Vila Água Funda',
+	'resumo'      => "10, 11 e 12 de Julho\nEstande 23 da gastronomia",
+	'descricao'   => '<p>Quer provar a culinária de Hokkaido? Veja nosso cardápio no festival do Japão:</p><h2>Pratos:</h2><ul><li>Iká Importado (Lula) Grelhada: acompanha Gohan com Gergelim, Kimpirá Gobô e Tsukemono</li><li>Nishin Importado (Arenque) Grelhado: acompanha Gohan com Gergelim, Kimpirá Gobô e Tsukemono</li><li>Sanma Importado (Agulhão) Grelhado: acompanha Gohan com Gergelim, Kimpirá Gobô e Tsukemono</li><li>Sashimi de Picanha: acompanha molho de wasabi e kimchi</li><li>Oniguiri: Salmão / Missô / Vegetariano</li></ul><h2>Sobremesas:</h2><ul><li>Choux Cream Melão</li><li>Hokkaido Cookie</li><li>Melon Soda com Sorvete</li></ul><p>10 (sexta-feira): das 11:00 às 21:00<br>11 (sábado): das 09:00 às 21:00<br>12 (domingo): das 09:00 às 18:00</p>',
+) );
+set_post_thumbnail( $id, $fj );
+$scout = $image( 'eventos/scout-matsuri-2026.jpg', 'Cartaz do Scout Matsuri 2026, 3ª edição' );
+$id    = $create( 'evento', 'SCOUT MATSURI 2026', 'scout-matsuri-2026', array(
+	'data_inicio' => '20261018',
+	'hora_inicio' => '11:30:00',
+	'hora_fim'    => '15:30:00',
+	'local'       => 'Rua Joaquim Távora, 605 - Vila Mariana',
+	'resumo'      => "18.10.2026\ndas 11:30 às 15:30",
+	'descricao'   => '<p>3ª edição do Scout Matsuri, do Grupo Escoteiro Hokkaido.</p>',
+	'link'        => $link( 'Grupo Escoteiro Hokkaido', '/grupos/escoteiro-hokkaido/' ),
+) );
+set_post_thumbnail( $id, $scout );
+$tohoku = $image( 'eventos/tohoku-hokkaido-matsuri-2026.jpg', 'Cartaz do Tohoku Hokkaido Matsuri 2026, com as comidas' );
+$id     = $create( 'evento', 'TOHOKU HOKKAIDO MATSURI 2026', 'tohoku-hokkaido-matsuri-2026', array(
+	'titulo_ja'   => '東北北海道まつり・2026',
+	'data_inicio' => '20261108',
+	'hora_inicio' => '11:00:00',
+	'hora_fim'    => '16:00:00',
+	'local'       => 'Associação Hokkaido — R. Joaquim Távora, 605, Vila Mariana',
+	'entrada'     => 'Entrada gratuita',
+	'resumo'      => "08 de novembro | Domingo\n11h às 16h",
+	'descricao'   => '<p>Vem aí mais uma edição do Tohoku Hokkaido Matsuri 2026, um domingo para celebrar sabores, tradições e a cultura de Tohoku e Hokkaido em uma experiência cheia de energia e diversão!</p><ul><li>Gastronomia raiz com sabores que você só encontra no matsuri</li><li>Minyo e taiko para sentir a força da música tradicional japonesa</li><li>Danças regionais, competições gastronômicas e atrações para toda a família</li></ul><p>E muito mais para você descobrir e celebrar!</p><p>Chame a família, reúna os amigos e venha viver o norte do Japão sem sair de São Paulo!</p>',
+) );
+set_post_thumbnail( $id, $tohoku );
+
 /* ---------- Groups, in the order of the old menu ---------- */
 $soon   = '<p>Ops! Página em construção. Desculpe o transtorno.</p>';
 $groups = array(
@@ -170,9 +219,33 @@ $groups = array(
 		'titulo_cartao' => 'Bailekai',
 		'descricao'     => '<p>A Associação Hokkaido promove todos os meses o seu baile. Os bailes sempre acontecem aos sábados, das 18:00 hs às 23:00 hs. As datas dos bailes serão publicadas neste site, como também no site do Bailekai: <a href="https://www.bailekai.com.br/">www.bailekai.com.br</a></p><h2>Informações e reservas:</h2><p>Marina Suenaga: <a href="https://wa.me/5511998705403">99870-5403</a> (WhatsApp)<br>Nancy Yamashita: <a href="tel:+551155232254">5523-2254</a> (após 19:00 hs)<br>Hokkaido: <a href="tel:+551150846422">5084-6422</a></p><p>Google: digite bailekai</p><p>Fan Page Curtir: Bailekai</p>',
 	), 1 ),
-	$create( 'grupo', 'Escoteiro Hokkaido', 'escoteiro-hokkaido', array( 'descricao' => $soon ), 2 ),
-	$create( 'grupo', 'Hamanasu-kai', 'hamanasu-kai', array( 'descricao' => $soon ), 3 ),
-	$create( 'grupo', 'Hokkaido Karaokê Marimo', 'karaoke-marimo', array( 'descricao' => $soon ), 5 ),
+	// Text and photos from instagram.com/gehokkaido.
+	$create( 'grupo', 'Escoteiro Hokkaido', 'escoteiro-hokkaido', array(
+		'resumo'    => 'Grupo Escoteiro Hokkaido',
+		'encontros' => 'Atividades aos sábados das 15h às 18h',
+		'local'     => 'Rua Joaquim Távora, 605 - Vila Mariana - São Paulo / SP',
+		'contatos'  => array(
+			array( 'nome' => 'Instagram', 'valor' => 'https://www.instagram.com/gehokkaido/' ),
+			array( 'nome' => 'Escoteiros do Brasil', 'valor' => 'https://www.escoteiros.org.br/' ),
+		),
+		'fotos'     => array(
+			$image( 'grupos/escoteiro/01.jpg', 'Grupo Escoteiro Hokkaido reunido com a bandeira do grupo' ),
+			$image( 'grupos/escoteiro/02.jpg', 'Escoteiro faz a saudação diante da bandeira do Brasil' ),
+			$image( 'grupos/escoteiro/03.jpg', 'Lobinhos da Alcateia Kotick no 4º Jangalcamp 2026' ),
+			$image( 'grupos/escoteiro/04.jpg', 'Espaço Escoteiro no Festival do Japão' ),
+		),
+		'descricao' => '<p>Desde 1982 difundindo os ideais do Movimento Escoteiro criado por Robert Baden-Powell.</p>'
+			. '<p>De lobinhos a pioneiros, de chefes a famílias de apoio, cada pessoa que passou por aqui ajudou a escrever esse capítulo.</p>'
+			. '<h2>Grupo Padrão Ouro</h2>'
+			. '<p>Alcançamos o Grupo Padrão Ouro! Essa premiação, promovida pela Escoteiros do Brasil, reconhece o empenho e dedicação de nossa Unidade Escoteira Local.</p>'
+			. '<h2>Nossos eventos</h2>'
+			. '<ul><li><a href="/eventos/scout-matsuri-2026/">Scout Matsuri</a></li><li>Festival G.E. Hokkaido</li><li>Festa do Sorvete</li><li>Noite Escoteira</li><li>Acampamento de Grupo</li></ul>'
+			. '<p>Em 2027, o grupo vai ao Jamboree na Polônia.</p>'
+			. '<p>Sempre Alerta para Servir o Melhor Possível!</p>',
+	), 2 ),
+	// Hidden until there is content for them.
+	$create( 'grupo', 'Hamanasu-kai', 'hamanasu-kai', array( 'descricao' => $soon ), 3, 'draft' ),
+	$create( 'grupo', 'Hokkaido Karaokê Marimo', 'karaoke-marimo', array( 'descricao' => $soon ), 5, 'draft' ),
 	$create( 'grupo', 'Ishin Yosakoi Soran', 'ishin', array(
 		'titulo_cartao' => 'IshinYosakoi Soran',
 		'resumo'        => 'Por Ishin',
@@ -298,6 +371,10 @@ foreach ( array(
 }
 /* ---------- End of posts ---------- */
 
+// From the volunteer post on instagram.com/hokkaido_br (May 2026).
+$about = '<p>A Associação Hokkaido representa a região de Hokkaido no Brasil e conta com o apoio do governo de Hokkaido, promovendo intercâmbios culturais, visitas de autoridades japonesas e diversas atividades ao longo do ano.</p>'
+	. '<p>Ser voluntário da Associação Hokkaido do Brasil é muito mais do que ajudar em eventos. É preservar tradições, compartilhar cultura, criar amizades e construir uma verdadeira comunidade entre descendentes e não descendentes apaixonados pela cultura japonesa.</p>'
+	. '<p>Aqui temos Grupo de Yosakoi Soran, Karaokê e Grupo Escoteiro, com participação de pessoas de todas as idades: de 0 a 100 anos!</p>';
 $home = $create( 'page', 'Home', 'inicio', array(
 	'mostrar_cabecalho' => 0,
 	'secoes'            => array(
@@ -314,6 +391,16 @@ $home = $create( 'page', 'Home', 'inicio', array(
 			'formato'       => 'legenda',
 			'link'          => $link( 'Centenário da Imigração e 80 anos da Associação Hokkaido', '/centenario/' ),
 			'fundo'         => 'neve',
+		),
+		array(
+			'acf_fc_layout' => 'texto_imagem',
+			'ja'            => 'ブラジル北海道文化福祉協会',
+			'titulo'        => 'Faça parte da família Hokkaido!',
+			'conteudo'      => $about,
+			'imagens'       => array( $building ),
+			'lado'          => 'esquerda',
+			'link'          => $link( 'Grupos Hokkaido', '/grupos/' ),
+			'fundo'         => 'gelo',
 		),
 		array( 'acf_fc_layout' => 'eventos', 'titulo' => 'Eventos', 'fundo' => 'neve', 'modo' => 'todos' ),
 		array( 'acf_fc_layout' => 'grupos', 'titulo' => 'Grupos Hokkaido', 'fundo' => 'neve' ),
@@ -355,7 +442,7 @@ $contact = $create( 'page', 'Contato', 'contato', array(
 		array(
 			'acf_fc_layout' => 'texto_imagem',
 			'titulo'        => 'Endereço',
-			'conteudo'      => '<p>Rua Joaquim Távora, 605<br>Vila Mariana<br>CEP: 04015-001<br>São Paulo - SP BRASIL<br>Fone: <a href="tel:+551150846422">11 - 5084-6422</a></p><p>Facebook: <a href="' . $facebook . '">https://pt-br.facebook.com</a><br>E-mail: <a href="mailto:hokkaido.org.sp@gmail.com">hokkaido.org.sp@gmail.com</a></p>',
+			'conteudo'      => '<p>Rua Joaquim Távora, 605<br>Vila Mariana<br>CEP: 04015-001<br>São Paulo - SP BRASIL<br>Fone: <a href="tel:+551150846422">11 - 5084-6422</a></p><p>Facebook: <a href="' . $facebook . '">https://pt-br.facebook.com</a><br>Instagram: <a href="' . $insta_url . '">@hokkaido_br</a><br>Eventos: <a href="' . $events_url . '">linkme.bio/hokkaidoeventos</a><br>E-mail: <a href="mailto:hokkaido.org.sp@gmail.com">hokkaido.org.sp@gmail.com</a></p>',
 			'imagens'       => array( $building ),
 			'lado'          => 'direita',
 			'fundo'         => 'neve',
@@ -407,6 +494,9 @@ $main = wp_create_nav_menu( 'Principal' );
 $add( $main, $home, 'Home' );
 $parent = $add( $main, $groups_page, 'Grupos Hokkaido' );
 foreach ( $groups as $group ) {
+	if ( 'publish' !== get_post_status( $group ) ) {
+		continue;
+	}
 	$short = get_field( 'titulo_cartao', $group );
 	$add( $main, $group, $short ? $short : get_the_title( $group ), $parent );
 }

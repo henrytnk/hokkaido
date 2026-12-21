@@ -76,7 +76,7 @@ export type EventInfo = {
 export type EventCard = Card & EventInfo;
 export type GroupCard = Card & {
   summary: string;
-  kanji: string;
+  art: Img | null;
   color: string;
 };
 export type AlbumCard = Card & { summary: string; year: string; count: number };
@@ -135,7 +135,11 @@ export type Section =
       formato?: "grade" | "legenda";
     })
   | (Base & { layout: "jornais"; itens: PaperCard[] })
-  | (Base & { layout: "instagram"; perfil: string; posts?: { imagem: Img | false | null; endereco: string }[] | false })
+  | (Base & {
+      layout: "instagram";
+      perfil: string;
+      posts?: { imagem: Img | false | null; endereco: string }[] | false;
+    })
   | (Base & {
       layout: "acordeao";
       itens: { pergunta: string; resposta: string }[] | false;
@@ -143,7 +147,10 @@ export type Section =
   | (Base & { layout: "chamada"; botoes: Button[] | false })
   | (Base & { layout: "contato"; formulario: boolean; mapa: boolean });
 
-export type SectionOf<L extends Section["layout"]> = Extract<Section, { layout: L }>;
+export type SectionOf<L extends Section["layout"]> = Extract<
+  Section,
+  { layout: L }
+>;
 
 type EntryBase = {
   id: number;
@@ -169,14 +176,19 @@ export type PageEntry = EntryBase & {
 };
 export type Movement = "" | "neve" | "petalas" | "bolhas" | "luzes";
 /** The picture, color and movement at the top of a page. */
-export type Top = { capa?: Img | false | null; capa_cor?: string; capa_movimento?: Movement };
+export type Top = {
+  capa?: Img | false | null;
+  capa_cor?: string;
+  capa_movimento?: Movement;
+};
 export type EventEntry = EntryBase &
   EventInfo & {
     type: "evento";
     fields: Top & {
       titulo_ja?: string;
       descricao?: string;
-      destaques?: { nome: string; nome_ja: string; imagem: Img | false | null }[] | false;
+      destaques?:
+        { nome: string; nome_ja: string; imagem: Img | false | null }[] | false;
       link?: Link | "";
       fotos?: Img[] | false;
     };
@@ -192,7 +204,14 @@ export type GroupEntry = EntryBase & {
     instagram?: string;
     contatos?: { nome: string; valor: string; nota: string }[] | false;
     fotos?: Img[] | false;
-    eventos?: { titulo: string; data?: string; texto?: string; fotos?: Img[] | false }[] | false;
+    eventos?:
+      | {
+          titulo: string;
+          data?: string;
+          texto?: string;
+          fotos?: Img[] | false;
+        }[]
+      | false;
   };
 };
 export type AlbumEntry = EntryBase & {
@@ -213,4 +232,5 @@ export type PaperEntry = EntryBase & {
     paginas?: Img[] | false;
   };
 };
-export type Entry = PageEntry | EventEntry | GroupEntry | AlbumEntry | PaperEntry;
+export type Entry =
+  PageEntry | EventEntry | GroupEntry | AlbumEntry | PaperEntry;

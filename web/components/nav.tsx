@@ -101,7 +101,7 @@ export function Nav({ items }: { items: MenuItem[] }) {
                   href={item.url}
                   target={item.target}
                   aria-current={path === clean(item.url) ? "page" : undefined}
-                  className={`relative flex h-11 items-center px-3 text-[0.9375rem] whitespace-nowrap transition-colors duration-300 hover:text-seal ${active ? "text-seal" : ""}`}
+                  className={`relative flex h-11 items-center px-3 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-300 hover:text-seal ${active ? "text-seal" : ""}`}
                 >
                   {item.title}
                   <span
@@ -131,7 +131,7 @@ export function Nav({ items }: { items: MenuItem[] }) {
                       : "invisible translate-y-1 opacity-0 group-focus-within/item:visible group-focus-within/item:translate-y-0 group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:translate-y-0 group-hover/item:opacity-100"
                   }`}
                 >
-                  <ul className="w-72 border border-line bg-bg p-2 shadow-[0_18px_40px_-18px_rgb(10_18_36/0.25)]">
+                  <ul className="w-72 border border-line bg-bg p-2 text-fg shadow-[0_18px_40px_-18px_rgb(10_18_36/0.25)]">
                     {item.children.map((child) => {
                       const here = path === clean(child.url);
                       return (
@@ -171,10 +171,10 @@ export function Nav({ items }: { items: MenuItem[] }) {
           href={cta.url}
           target={cta.target}
           aria-current={path === clean(cta.url) ? "page" : undefined}
-          className={`ml-4 hidden h-11 items-center border px-5 text-[0.9375rem] whitespace-nowrap transition-colors duration-300 lg:flex ${
+          className={`ml-4 hidden h-11 items-center border px-5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-300 lg:flex ${
             path === clean(cta.url)
               ? "border-emblem bg-emblem text-white"
-              : "border-emblem text-emblem hover:bg-emblem hover:text-white"
+              : "border-[var(--bar-ink)] text-[var(--bar-ink)] hover:border-emblem hover:bg-emblem hover:text-white"
           }`}
         >
           {cta.title}

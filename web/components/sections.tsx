@@ -97,7 +97,8 @@ function Hero({ s }: { s: SectionOf<"hero"> }) {
   return (
     <section
       id={s.ancora || undefined}
-      className={`relative isolate overflow-hidden ${s.imagem ? (s.imagem_clara ? "tone-ceu" : "tone-indigo") : "tone-neve"}`}
+      data-dark-top={(s.imagem && !s.imagem_clara) || undefined}
+      className={`under-bar relative isolate overflow-hidden ${s.imagem ? (s.imagem_clara ? "tone-ceu" : "tone-indigo") : "tone-neve"}`}
     >
       {s.imagem && (
         <>

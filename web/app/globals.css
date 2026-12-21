@@ -74,8 +74,19 @@
 /* Shade only where the white words sit, so the rest of the photo stays bright. */
 @utility photo-shade {
   background:
-    radial-gradient(ellipse 75% 95% at 0% 100%, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.42) 45%, transparent),
-    linear-gradient(to left, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.32) 14%, transparent 32%), rgb(0 0 0 / 0.08);
+    radial-gradient(
+      ellipse 75% 95% at 0% 100%,
+      rgb(0 0 0 / 0.72),
+      rgb(0 0 0 / 0.42) 45%,
+      transparent
+    ),
+    linear-gradient(
+      to left,
+      rgb(0 0 0 / 0.5),
+      rgb(0 0 0 / 0.32) 14%,
+      transparent 32%
+    ),
+    rgb(0 0 0 / 0.08);
 }
 
 @utility wrap {
@@ -155,6 +166,78 @@
   .falling {
     display: none;
   }
+}
+
+/* The top bar: see-through at the very top of the page, white once the visitor scrolls (components/bar.tsx).
+   Behind the text, a white layer and (over dark photos) a dark shade cross-fade.
+   The text itself does not fade: it swaps from white to dark in one step halfway through
+   (data-ink-top, set by bar.tsx), so it never sits white on a half-white bar. */
+.site-bar {
+  --bar-ink: var(--site-dark);
+  isolation: isolate;
+  border-color: var(--color-line);
+  transition: border-color 0.3s ease-in-out;
+}
+.site-bar::before,
+.site-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+.site-bar::before {
+  height: 100%;
+  background: var(--site-bg);
+}
+.site-bar::after {
+  height: calc(var(--bar-h) * 2.4);
+  background: linear-gradient(
+    to bottom,
+    rgb(10 18 36 / 0.88),
+    rgb(10 18 36 / 0.6) 45%,
+    transparent
+  );
+  opacity: 0;
+}
+.site-bar[data-top] {
+  border-color: transparent;
+}
+.site-bar[data-top]::before {
+  opacity: 0;
+}
+body:has([data-dark-top]) .site-bar[data-top]::after {
+  opacity: 1;
+}
+/* Over a dark photo the see-through bar writes in white. */
+body:has([data-dark-top]) .site-bar[data-ink-top] {
+  --bar-ink: #fff;
+  color: #fff;
+  text-shadow: 0 1px 12px rgb(10 18 36 / 0.5);
+}
+/* The current page keeps its red line, but its name stays white to be read on the photo. */
+body:has([data-dark-top]) .site-bar[data-ink-top] nav > ul a.text-seal {
+  color: #fff;
+}
+/* The swap itself has no fade. */
+.site-bar[data-swap],
+.site-bar[data-swap] * {
+  transition-duration: 0s !important;
+}
+/* The open list of groups is always a white panel. */
+.site-bar nav ul ul,
+.site-bar dialog {
+  text-shadow: none;
+}
+
+/* The first part of a page slides up under the see-through bar. */
+:root {
+  --bar-h: calc(4.5rem + 1px);
+}
+.under-bar {
+  margin-top: calc(-1 * var(--bar-h));
+  padding-top: var(--bar-h);
 }
 
 /* The color already separates the banner from what follows. */

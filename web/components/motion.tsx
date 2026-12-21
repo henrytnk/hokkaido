@@ -90,7 +90,11 @@ export function Motion() {
 
         const drift = document.querySelector("[data-drift]");
         if (drift) {
-          gsap.to(drift, { y: 36, ease: "none", scrollTrigger: { trigger: drift, start: "top top", scrub: true } });
+          gsap.to(drift, {
+            y: 36,
+            ease: "none",
+            scrollTrigger: { trigger: drift, start: "top top", scrub: true },
+          });
         }
       });
       return () => media.revert();

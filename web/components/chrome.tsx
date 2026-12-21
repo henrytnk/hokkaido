@@ -1,5 +1,6 @@
 import { contactHref, hasLink } from "@/lib/format";
 import type { Options, Site } from "@/lib/types";
+import { Bar } from "./bar";
 import { Link, MoreLink } from "./link";
 import { Nav } from "./nav";
 import { Photo } from "./photo";
@@ -23,7 +24,7 @@ export function Header({ site }: { site: Site }) {
           )}
         </p>
       )}
-      <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
+      <Bar>
         <div className="wrap flex h-18 items-center justify-between gap-6">
           <Link href="/" className="flex min-w-0 items-center gap-3">
             {o.logo ? (
@@ -37,7 +38,7 @@ export function Header({ site }: { site: Site }) {
           </Link>
           <Nav items={site.menus.principal} />
         </div>
-      </header>
+      </Bar>
     </>
   );
 }

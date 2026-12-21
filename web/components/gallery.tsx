@@ -20,7 +20,8 @@ export function Gallery({
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const photo = photos[index];
-  const move = (step: number) => setIndex((i) => (i + step + photos.length) % photos.length);
+  const move = (step: number) =>
+    setIndex((i) => (i + step + photos.length) % photos.length);
 
   return (
     <>
@@ -82,7 +83,12 @@ export function Gallery({
             {photo.caption} {index + 1} / {photos.length}
           </p>
           <div className="flex gap-3">
-            <button type="button" className={arrow} aria-label="Foto anterior" onClick={() => move(-1)}>
+            <button
+              type="button"
+              className={arrow}
+              aria-label="Foto anterior"
+              onClick={() => move(-1)}
+            >
               <svg
                 viewBox="0 0 24 24"
                 className="size-5"
@@ -94,7 +100,12 @@ export function Gallery({
                 <path d="M15 5l-7 7 7 7" />
               </svg>
             </button>
-            <button type="button" className={arrow} aria-label="Fechar" onClick={() => dialog.current?.close()}>
+            <button
+              type="button"
+              className={arrow}
+              aria-label="Fechar"
+              onClick={() => dialog.current?.close()}
+            >
               <svg
                 viewBox="0 0 24 24"
                 className="size-5"
@@ -106,7 +117,12 @@ export function Gallery({
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             </button>
-            <button type="button" className={arrow} aria-label="Próxima foto" onClick={() => move(1)}>
+            <button
+              type="button"
+              className={arrow}
+              aria-label="Próxima foto"
+              onClick={() => move(1)}
+            >
               <svg
                 viewBox="0 0 24 24"
                 className="size-5"

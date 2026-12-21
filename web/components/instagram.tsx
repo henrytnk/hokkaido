@@ -12,7 +12,8 @@ export function InstagramFeed({ user }: { user: string }) {
   // Instagram tells the page how tall the box is, again whenever its width changes.
   useEffect(() => {
     const listen = (e: MessageEvent) => {
-      if (e.origin !== ORIGIN || e.source !== frame.current?.contentWindow) return;
+      if (e.origin !== ORIGIN || e.source !== frame.current?.contentWindow)
+        return;
       try {
         const data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
         const h = Number(data?.type === "MEASURE" && data.details?.height);

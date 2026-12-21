@@ -19,7 +19,10 @@ export function Falling({ kind }: { kind?: Movement }) {
   if (!kind) return null;
   const list = kind === "neve" ? pieces : pieces.slice(0, 16);
   return (
-    <div aria-hidden="true" className={`falling falling-${kind} pointer-events-none absolute inset-0 overflow-clip`}>
+    <div
+      aria-hidden="true"
+      className={`falling falling-${kind} pointer-events-none absolute inset-0 overflow-clip`}
+    >
       {list.map((style, i) => (
         <i key={i} style={style} />
       ))}

@@ -2,7 +2,11 @@ import NextLink from "next/link";
 import type { Button, Link as WpLink } from "@/lib/types";
 import { hasLink } from "@/lib/format";
 
-type Props = { href: string; target?: string; children: React.ReactNode } & Omit<React.ComponentProps<"a">, "href">;
+type Props = {
+  href: string;
+  target?: string;
+  children: React.ReactNode;
+} & Omit<React.ComponentProps<"a">, "href">;
 
 /** Internal pages use fast navigation, everything else is a normal link. */
 export function Link({ href, target, children, ...rest }: Props) {
@@ -38,10 +42,20 @@ export function Arrow({ className = "size-5" }: { className?: string }) {
 const textLink =
   "group inline-flex min-h-11 items-center gap-4 border-b border-current py-2 leading-snug font-medium transition-colors duration-300 hover:text-accent";
 
-export function MoreLink({ link, className = "" }: { link?: WpLink | ""; className?: string }) {
+export function MoreLink({
+  link,
+  className = "",
+}: {
+  link?: WpLink | "";
+  className?: string;
+}) {
   if (!hasLink(link)) return null;
   return (
-    <Link href={link.url} target={link.target} className={`${textLink} ${className}`}>
+    <Link
+      href={link.url}
+      target={link.target}
+      className={`${textLink} ${className}`}
+    >
       {link.title}
       <Arrow />
     </Link>
@@ -51,14 +65,25 @@ export function MoreLink({ link, className = "" }: { link?: WpLink | ""; classNa
 export const solidButton =
   "inline-flex min-h-12 items-center justify-center bg-fg px-7 py-3 leading-tight font-medium text-bg transition-opacity duration-300 hover:opacity-80";
 
-export function Buttons({ items, className = "" }: { items: Button[] | false | undefined; className?: string }) {
+export function Buttons({
+  items,
+  className = "",
+}: {
+  items: Button[] | false | undefined;
+  className?: string;
+}) {
   const valid = (items || []).filter((b) => hasLink(b.link));
   if (!valid.length) return null;
   return (
     <div className={`flex flex-wrap items-center gap-x-8 gap-y-4 ${className}`}>
       {valid.map(({ link, estilo }) =>
         !hasLink(link) ? null : estilo === "cheio" ? (
-          <Link key={link.url + link.title} href={link.url} target={link.target} className={solidButton}>
+          <Link
+            key={link.url + link.title}
+            href={link.url}
+            target={link.target}
+            className={solidButton}
+          >
             {link.title}
           </Link>
         ) : (

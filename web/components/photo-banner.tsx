@@ -29,7 +29,7 @@ export function PhotoBanner({
 
   if (img.width < SHARP_WIDTH) {
     return (
-      <header className="banner bg-emblem text-white">
+      <header data-dark-top className="banner under-bar bg-emblem text-white">
         <div className="wrap grid items-center gap-10 py-16 md:py-24 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-6 [&_.text-muted]:text-white/75">
             {kicker}
@@ -54,7 +54,10 @@ export function PhotoBanner({
   }
 
   return (
-    <header className="banner relative isolate flex min-h-[min(44rem,78svh)] overflow-clip bg-emblem text-white">
+    <header
+      data-dark-top
+      className="banner under-bar relative isolate flex min-h-[min(44rem,78svh)] overflow-clip bg-emblem text-white"
+    >
       <div data-drift className="absolute inset-x-0 -top-10 -bottom-10 -z-20">
         <Photo
           img={img}

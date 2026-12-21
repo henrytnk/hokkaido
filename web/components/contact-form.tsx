@@ -10,18 +10,27 @@ const input =
 type Props = { subjects: string[]; success: string; privacy: string };
 
 export function ContactForm({ subjects, success, privacy }: Props) {
-  const [state, action, pending] = useActionState<ContactState, FormData>(contact, { status: "idle" });
+  const [state, action, pending] = useActionState<ContactState, FormData>(
+    contact,
+    { status: "idle" },
+  );
   const form = useRef<HTMLFormElement>(null);
   const done = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     if (state.status === "ok") done.current?.focus();
-    if (state.errors) form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
+    if (state.errors)
+      form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
   }, [state]);
 
   if (state.status === "ok") {
     return (
-      <p ref={done} tabIndex={-1} role="status" className="border-l border-accent py-2 pl-6 text-lg">
+      <p
+        ref={done}
+        tabIndex={-1}
+        role="status"
+        className="border-l border-accent py-2 pl-6 text-lg"
+      >
         {success}
       </p>
     );
@@ -47,7 +56,12 @@ export function ContactForm({ subjects, success, privacy }: Props) {
   const label = "block text-sm text-muted";
 
   return (
-    <form ref={form} action={action} noValidate className="grid content-start gap-x-10 gap-y-8 sm:grid-cols-2">
+    <form
+      ref={form}
+      action={action}
+      noValidate
+      className="grid content-start gap-x-10 gap-y-8 sm:grid-cols-2"
+    >
       <div>
         <label htmlFor="contato-name" className={label}>
           Nome
@@ -73,7 +87,12 @@ export function ContactForm({ subjects, success, privacy }: Props) {
           <label htmlFor="contato-subject" className={label}>
             Assunto
           </label>
-          <select id="contato-subject" name="subject" className={input} defaultValue={state.values?.subject}>
+          <select
+            id="contato-subject"
+            name="subject"
+            className={input}
+            defaultValue={state.values?.subject}
+          >
             {subjects.map((s) => (
               <option key={s}>{s}</option>
             ))}
@@ -98,7 +117,11 @@ export function ContactForm({ subjects, success, privacy }: Props) {
             {state.message}
           </p>
         )}
-        <button type="submit" disabled={pending} className={`${solidButton} w-full disabled:opacity-60 sm:w-auto`}>
+        <button
+          type="submit"
+          disabled={pending}
+          className={`${solidButton} w-full disabled:opacity-60 sm:w-auto`}
+        >
           {pending ? "Enviando..." : "Enviar mensagem"}
         </button>
         {privacy && <p className="mt-4 text-sm text-muted">{privacy}</p>}

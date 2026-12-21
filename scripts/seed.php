@@ -272,6 +272,7 @@ $seinen_photos = $album( 'grupos/seinenkai', 'Shimaenaga Seinen' );
 update_post_meta( $seinen_photos[0], '_wp_attachment_image_alt', 'Três shimaenagas em um galho com neve' );
 $seinen_events = array();
 foreach ( array(
+	array( '00-trilha-lagoa-azul', 'Trilha Lagoa Azul Dezembro 2026', '' ),
 	array( '01-pinacoteca', 'Pinacoteca + Karaokê Outubro', '' ),
 	array( '02-keiroukai', 'Keiroukai + aniversariantes de setembro', '' ),
 	array( '03-karaoke-agosto', 'Karaokê + aniversariantes de agosto', '' ),
@@ -287,10 +288,10 @@ foreach ( array(
 	$seinen_events[] = array( 'titulo' => $name, 'data' => $date, 'fotos' => $album( "grupos/seinenkai-eventos/$dir", $name ) );
 }
 $seinen_alts = array( 'Seinen Fukuoka e Seinen Hokkaido em Pedra Grande, Atibaia', 'Grupo na Trilha Minha Deusa', 'Subida da trilha', 'Grupo quase no topo', 'Vista do topo da Pedra Grande', 'Motiyori no topo', 'Turma no topo', 'Turma na trilha', 'Turma na Pedra Grande', 'Selfie da turma no topo', 'Vista da Pedra Grande', 'Turma no fim da trilha', 'Pedra Grande, Atibaia' );
-foreach ( $seinen_events[3]['fotos'] as $i => $photo ) {
+foreach ( $seinen_events[4]['fotos'] as $i => $photo ) {
 	update_post_meta( $photo, '_wp_attachment_image_alt', $seinen_alts[ $i ] );
 }
-$seinen_events[3]['texto'] = '<h3>Pedra Grande Atibaia</h3>'
+$seinen_events[4]['texto'] = '<h3>Pedra Grande Atibaia</h3>'
 	. '<p>No dia 16/08 o Seinen de Fukuoka e o Seinen Hokkaido fizeram juntos a Trilha Minha Deusa da Pedra Grande de Atibaia! Foram em torno de 6km (ida e volta) e 500m de desnível de altitude, levando em torno de 5h para completarmos.</p>'
 	. '<p>Chegando no topo, fizemos um motiyori delicioso para repor nossas energias enquanto apreciávamos a vista.</p>'
 	. '<p>Foi um dia muito divertido de integração, e já estamos ansiosos para a próxima trilha!</p>'

@@ -251,7 +251,7 @@ $groups = array(
 	$create( 'grupo', 'Hamanasu-kai', 'hamanasu-kai', array( 'descricao' => $soon ), 3, 'draft' ),
 	$create( 'grupo', 'Hokkaido Karaokê Marimo', 'karaoke-marimo', array( 'descricao' => $soon ), 5, 'draft' ),
 	$create( 'grupo', 'Ishin Yosakoi Soran', 'ishin', array(
-		'titulo_cartao' => 'IshinYosakoi Soran',
+		'titulo_cartao' => 'Ishin Yosakoi Soran',
 		'capa'           => $image( 'topo/ishin-logo.png', 'Logo do grupo Ishin Yosakoi Soran' ),
 		'capa_cor'       => '#EDF5FA',
 		'capa_movimento' => 'bolhas',
@@ -517,8 +517,8 @@ foreach ( $groups as $group ) {
 	$add( $main, $group, $short ? $short : get_the_title( $group ), $parent );
 }
 $add( $main, $events_page, 'Eventos' );
-$add( $main, $history, 'História da Imigração Japonesa no Brasil' );
-$add( $main, $century, $menu_century );
+$add( $main, $history, 'História' );
+$add( $main, $century, 'Centenário' );
 $add( $main, $contact, 'Contato' );
 set_theme_mod( 'nav_menu_locations', array( 'principal' => $main ) );
 flush_rewrite_rules();

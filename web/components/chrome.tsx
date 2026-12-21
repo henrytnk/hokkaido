@@ -23,7 +23,7 @@ export function Header({ site }: { site: Site }) {
           )}
         </p>
       )}
-      <header className="sticky top-0 z-40 border-b border-line bg-bg">
+      <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
         <div className="wrap flex h-18 items-center justify-between gap-6">
           <Link href="/" className="flex min-w-0 items-center gap-3">
             {o.logo ? (

@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
       },
     ],
     dangerouslyAllowLocalIP: isLocal,
+    // The static copy for Netlify (scripts/demo) has no image server of its own.
+    ...(process.env.STATIC_DEMO
+      ? { loader: "custom" as const, loaderFile: "./lib/image-loader.ts" }
+      : {}),
   },
   // Addresses from the old website keep working.
   async redirects() {
@@ -40,7 +44,11 @@ const nextConfig: NextConfig = {
         destination,
         permanent: true,
       }))
-      .concat({ source: "/galerias", destination: "/centenario", permanent: false });
+      .concat({
+        source: "/galerias",
+        destination: "/centenario",
+        permanent: false,
+      });
   },
 };
 

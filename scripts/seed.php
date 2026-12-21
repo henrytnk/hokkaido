@@ -413,11 +413,11 @@ $home = $create( 'page', 'Home', 'inicio', array(
 			'conteudo'      => $about,
 			'imagens'       => array( $building ),
 			'lado'          => 'esquerda',
-			'link'          => $link( 'Grupos Hokkaido', '/grupos/' ),
+			'link'          => $link( 'Saiba mais', '/grupos/' ),
 			'fundo'         => 'gelo',
 		),
-		array( 'acf_fc_layout' => 'eventos', 'titulo' => 'Eventos', 'fundo' => 'neve', 'modo' => 'todos', 'quantidade' => 3, 'link' => $link( 'Ver todos os eventos', '/eventos/' ) ),
 		array( 'acf_fc_layout' => 'grupos', 'titulo' => 'Grupos Hokkaido', 'fundo' => 'neve' ),
+		array( 'acf_fc_layout' => 'eventos', 'titulo' => 'Eventos', 'fundo' => 'neve', 'modo' => 'todos', 'quantidade' => 3, 'link' => $link( 'Ver todos os eventos', '/eventos/' ) ),
 		array( 'acf_fc_layout' => 'instagram', 'titulo' => 'Instagram', 'perfil' => '@hokkaido_br', 'posts' => $insta, 'fundo' => 'neve' ),
 	),
 ) );

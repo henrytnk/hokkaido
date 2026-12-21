@@ -468,24 +468,24 @@ $contact = $create( 'page', 'Contato', 'contato', array(
 	),
 ) );
 
-/* ---------- Page tops: drawings made for this site (sources in content/art) ---------- */
+/* ---------- Page tops: real photos, and drawings for drafted groups (sources in content/art) ---------- */
 $art = array();
 foreach ( array(
-	array( 'page', 'eventos', 'festival', 'Barraca de festival e lanternas japonesas', '#FCF4E8', 'luzes' ),
-	array( 'page', 'grupos', 'amigos', 'Shimaenaga, marimos, urso e raposa na neve, sob lanternas', '#EDF5FB', 'neve' ),
-	array( 'page', 'historia', 'navio', 'Navio a vapor no mar, com o sol ao fundo', '#EEF6F9', 'petalas' ),
-	array( 'page', 'centenario', 'tsuru', 'Tsurus de origami coloridos', '#FBF5EE', 'petalas' ),
-	array( 'page', 'contato', 'correio', 'Caixa de correio japonesa na neve, com cartas e um shimaenaga', '#EDF4FB', 'neve' ),
+	array( 'page', 'eventos', 'eventos-festival-do-japao.jpg', 'Equipe da Associação Hokkaido no Festival do Japão', '#FCF4E8', '' ),
+	array( 'page', 'grupos', 'grupos-voluntarios.jpg', 'Voluntários da Associação Hokkaido reunidos no palco do salão', '#EDF5FB', '' ),
+	array( 'page', 'historia', 'kasato-maru-1908.jpg', 'Imigrantes do Kasato Maru no Japão antes da viagem ao Brasil, 1908', '#EEF6F9', '' ),
+	array( 'page', 'centenario', 'centenario-solenidade.jpg', 'Solenidade do Centenário da Imigração de Hokkaido e 80 anos da Associação', '#FBF5EE', '' ),
+	array( 'page', 'contato', 'contato-sede.jpg', 'Sede da Associação Hokkaido na Rua Joaquim Távora, 605', '#EDF4FB', '' ),
 	array( 'grupo', 'hamanasu-kai', 'hamanasu', 'Ramo de hamanasu, a rosa de Hokkaido', '#FDF2F5', 'petalas' ),
 	array( 'grupo', 'karaoke-marimo', 'marimo', 'Marimos cantando ao microfone', '#E9F5F3', 'bolhas' ),
-	array( 'evento', '32-festival-de-hokkaido', 'festival', 'Barraca de festival e lanternas japonesas', '#FCF4E8', 'luzes' ),
-	array( 'evento', 'tarde-de-board-games-2', 'jogos', 'Tabuleiro de go, dados, peões e peça de shogi', '#F8F3EB', '' ),
-	array( 'galeria', 'centenario-e-80-anos', 'tsuru', 'Tsurus de origami coloridos', '#FBF5EE', 'petalas' ),
-	array( 'galeria', 'chegada-do-yukidaruma', 'yukidaruma', 'Boneco de neve entre pinheiros', '#EAF3FB', 'neve' ),
-	array( 'galeria', 'exposicao-yukidaruma', 'yukidaruma-familia', 'Três bonecos de neve', '#EAF3FB', 'neve' ),
+	array( 'evento', '32-festival-de-hokkaido', 'hokkaido-matsuri.jpg', 'Voluntários com a faixa Bem vindo ao Hokkaido Matsuri', '#FCF4E8', '' ),
+	array( 'evento', 'tarde-de-board-games-2', 'encontro-sede.jpg', 'Pessoas reunidas em volta da mesa na sede da Associação Hokkaido', '#F8F3EB', '' ),
+	array( 'galeria', 'centenario-e-80-anos', 'centenario-solenidade.jpg', 'Solenidade do Centenário da Imigração de Hokkaido e 80 anos da Associação', '#FBF5EE', '' ),
+	array( 'galeria', 'chegada-do-yukidaruma', 'yukidaruma-chegada.jpg', 'Funcionário retirando o Yukidaruma do contêiner na chegada a São Paulo', '#EAF3FB', '' ),
+	array( 'galeria', 'exposicao-yukidaruma', 'yukidaruma-exposicao.jpg', 'Autoridades de happi azul ao lado do Yukidaruma na exposição', '#EAF3FB', '' ),
 ) as list( $type, $slug, $drawing, $alt, $color, $movement ) ) {
 	$place           = get_page_by_path( $slug, OBJECT, $type );
-	$art[ $drawing ] = $art[ $drawing ] ?? $image( "topo/$drawing.webp", $alt );
+	$art[ $drawing ] = $art[ $drawing ] ?? $image( str_contains( $drawing, '.' ) ? "topo/$drawing" : "topo/$drawing.webp", $alt );
 	if ( ! $place ) {
 		WP_CLI::error( "Página não encontrada: $slug" );
 	}

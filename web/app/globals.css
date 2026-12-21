@@ -173,7 +173,6 @@
    The text itself does not fade: it swaps from white to dark in one step halfway through
    (data-ink-top, set by bar.tsx), so it never sits white on a half-white bar. */
 .site-bar {
-  --bar-ink: var(--site-dark);
   isolation: isolate;
   border-color: var(--color-line);
   transition: border-color 0.3s ease-in-out;
@@ -212,12 +211,17 @@ body:has([data-dark-top]) .site-bar[data-top]::after {
 }
 /* Over a dark photo the see-through bar writes in white. */
 body:has([data-dark-top]) .site-bar[data-ink-top] {
-  --bar-ink: #fff;
   color: #fff;
   text-shadow: 0 1px 12px rgb(10 18 36 / 0.5);
 }
-/* The current page keeps its red line, but its name stays white to be read on the photo. */
-body:has([data-dark-top]) .site-bar[data-ink-top] nav > ul a.text-seal {
+/* The current page keeps its red line, but its name (and arrow) stay white to be read on the photo, except on hover. */
+body:has([data-dark-top])
+  .site-bar[data-ink-top]
+  nav
+  > ul
+  > li:not(:hover)
+  > div
+  > .text-seal {
   color: #fff;
 }
 /* The swap itself has no fade. */

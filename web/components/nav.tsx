@@ -35,7 +35,7 @@ const Arrow = ({ className = "" }: { className?: string }) => (
 
 /**
  * The main menu. On wide screens a list of items opens below its parent when the pointer rests on it,
- * when it gets keyboard focus, or with a tap on the arrow. The last item, Contato, is drawn as a button.
+ * when it gets keyboard focus, or with a tap on the arrow.
  * On narrow screens everything sits in a full screen panel.
  */
 export function Nav({ items }: { items: MenuItem[] }) {
@@ -43,6 +43,8 @@ export function Nav({ items }: { items: MenuItem[] }) {
   const menu = useRef<HTMLDialogElement>(null);
   const bar = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState<string | null>(null);
+  // A list stays shut after one of its links is followed, until the pointer leaves it.
+  const [shut, setShut] = useState<string | null>(null);
   const isActive = (item: MenuItem): boolean =>
     path === clean(item.url) ||
     (clean(item.url) !== "/" && path.startsWith(`${clean(item.url)}/`)) ||
@@ -67,18 +69,16 @@ export function Nav({ items }: { items: MenuItem[] }) {
 
   // Following any link closes whatever was open.
   const closeOnLink = (e: React.MouseEvent) => {
-    if ((e.target as Element).closest("a")) {
+    const target = e.target as Element;
+    if (target.closest("a")) {
       setOpen(null);
+      setShut(
+        target.closest<HTMLElement>("li[data-item]")?.dataset.item ?? null,
+      );
+      (document.activeElement as HTMLElement | null)?.blur();
       menu.current?.close();
     }
   };
-
-  const last = items.at(-1);
-  const cta =
-    last && last.children.length === 0 && /contato/i.test(last.url)
-      ? last
-      : null;
-  const links = cta ? items.slice(0, -1) : items;
 
   return (
     <nav
@@ -87,26 +87,31 @@ export function Nav({ items }: { items: MenuItem[] }) {
       onClick={closeOnLink}
     >
       <ul ref={bar} className="hidden items-center gap-1 lg:flex">
-        {links.map((item) => {
+        {items.map((item) => {
           const active = isActive(item);
           const shown = open === item.url;
+          const hover = shut === item.url ? "" : "group-hover/item";
           return (
             <li
               key={item.url}
+              data-item={item.url}
               className="group/item relative"
-              onMouseLeave={() => shown && setOpen(null)}
+              onMouseLeave={() => {
+                if (shown) setOpen(null);
+                if (shut === item.url) setShut(null);
+              }}
             >
               <div className="flex items-center">
                 <Link
                   href={item.url}
                   target={item.target}
                   aria-current={path === clean(item.url) ? "page" : undefined}
-                  className={`relative flex h-11 items-center px-3 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-300 hover:text-seal ${active ? "text-seal" : ""}`}
+                  className={`relative flex h-11 items-center px-3 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-300 group-hover/item:text-seal ${active ? "text-seal" : ""}`}
                 >
                   {item.title}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-3 bottom-1.5 h-px origin-left bg-seal transition-transform duration-500 ease-soft ${active ? "scale-x-100" : "scale-x-0 group-hover/item:scale-x-100"}`}
+                    className={`absolute inset-x-3 bottom-1.5 h-px origin-left bg-seal transition-transform duration-500 ease-soft ${active ? "scale-x-100" : `scale-x-0 ${hover && "group-hover/item:scale-x-100"}`}`}
                   />
                 </Link>
                 {item.children.length > 0 && (
@@ -114,11 +119,15 @@ export function Nav({ items }: { items: MenuItem[] }) {
                     type="button"
                     aria-expanded={shown}
                     aria-label={`Ver itens de ${item.title}`}
-                    className="-ml-2 flex h-11 w-7 items-center justify-center transition-colors duration-300 hover:text-seal"
+                    className={`-ml-2 flex h-11 w-7 items-center justify-center transition-colors duration-300 group-hover/item:text-seal ${active ? "text-seal" : ""}`}
                     onClick={() => setOpen(shown ? null : item.url)}
                   >
                     <Chevron
-                      className={`${shown ? "rotate-180" : "group-hover/item:rotate-180"}`}
+                      className={
+                        shown
+                          ? "rotate-180"
+                          : hover && "group-hover/item:rotate-180"
+                      }
                     />
                   </button>
                 )}
@@ -128,7 +137,7 @@ export function Nav({ items }: { items: MenuItem[] }) {
                   className={`absolute top-full left-0 z-10 pt-3 transition duration-300 ease-soft ${
                     shown
                       ? "visible translate-y-0 opacity-100"
-                      : "invisible translate-y-1 opacity-0 group-focus-within/item:visible group-focus-within/item:translate-y-0 group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:translate-y-0 group-hover/item:opacity-100"
+                      : `invisible translate-y-1 opacity-0 group-focus-within/item:visible group-focus-within/item:translate-y-0 group-focus-within/item:opacity-100 ${hover && "group-hover/item:visible group-hover/item:translate-y-0 group-hover/item:opacity-100"}`
                   }`}
                 >
                   <ul className="w-72 border border-line bg-bg p-2 text-fg shadow-[0_18px_40px_-18px_rgb(10_18_36/0.25)]">
@@ -165,21 +174,6 @@ export function Nav({ items }: { items: MenuItem[] }) {
           );
         })}
       </ul>
-
-      {cta && (
-        <Link
-          href={cta.url}
-          target={cta.target}
-          aria-current={path === clean(cta.url) ? "page" : undefined}
-          className={`ml-4 hidden h-11 items-center border px-5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-300 lg:flex ${
-            path === clean(cta.url)
-              ? "border-emblem bg-emblem text-white"
-              : "border-[var(--bar-ink)] text-[var(--bar-ink)] hover:border-emblem hover:bg-emblem hover:text-white"
-          }`}
-        >
-          {cta.title}
-        </Link>
-      )}
 
       <button
         type="button"
@@ -230,7 +224,7 @@ export function Nav({ items }: { items: MenuItem[] }) {
             </button>
           </div>
           <ul className="py-4">
-            {links.map((item) => (
+            {items.map((item) => (
               <li key={item.url} className="border-b border-line">
                 <Link
                   href={item.url}
@@ -262,15 +256,6 @@ export function Nav({ items }: { items: MenuItem[] }) {
               </li>
             ))}
           </ul>
-          {cta && (
-            <Link
-              href={cta.url}
-              target={cta.target}
-              className="mt-auto mb-8 flex h-14 items-center justify-center bg-emblem text-white"
-            >
-              {cta.title}
-            </Link>
-          )}
         </div>
       </dialog>
     </nav>

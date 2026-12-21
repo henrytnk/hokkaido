@@ -23,7 +23,7 @@ After a build:
 
 - Every page, photo, gallery and the old addresses from the previous website.
 - Photos are resized by Netlify's image service.
-- The contact form shows a note pointing to WhatsApp, since there is no server to send it.
+- Forms cannot send anything, since there is no server (the site has no form today).
 - Search engines are told not to index this copy.
 
 Content changes made in WordPress show up only after a new build and push.

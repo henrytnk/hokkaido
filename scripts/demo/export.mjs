@@ -10,7 +10,6 @@ const BASE = process.env.EXPORT_FROM || "http://localhost:3100";
 const WORDPRESS = (process.env.WORDPRESS_URL || "http://localhost:8890").replace(/\/$/, "");
 const OUT = path.join(ROOT, "demo");
 const UPLOADS = path.join(ROOT, "cms");
-const TOOLS = path.join(ROOT, "scripts/demo");
 
 const SKIP = /^\/(_next|api|previa|wp-content)\b|\.[a-z0-9]{2,5}$/i;
 const pages = new Map();
@@ -32,7 +31,9 @@ const rewrite = (text) =>
   text
     .replaceAll(WORDPRESS, "")
     .replaceAll(WORDPRESS.replaceAll("/", "\\/"), "")
-    .replace("<head>", '<head><script src="/demo-assets/demo.js" defer></script>');
+    // Netlify adds an HTML comment to <head>; React then sees a page that differs from its own and
+    // rebuilds it. Removing comments and blank text from <head> before React starts avoids that.
+    .replace("</head>", "<script>for(const n of [...document.head.childNodes])(n.nodeType===8||(n.nodeType===3&&!n.data.trim()))&&n.remove()</script></head>");
 
 const collect = (text) => {
   for (const m of text.matchAll(/\/wp-content\/uploads\/[^"'\s)\\?,<>]+/g)) uploads.add(decodeURI(m[0]));
@@ -110,13 +111,11 @@ await pool([...uploads], 16, async (u) => {
   copied++;
 });
 
-// 4. Old addresses, demo helper and Netlify settings.
+// 4. Old addresses and Netlify settings.
 const config = await readFile(path.join(ROOT, "web/next.config.ts"), "utf8");
 const redirects = [...config.matchAll(/"(\/[^"]+)": "(\/[^"]*)"/g)].map(([, a, b]) => `${a} ${b} 301`);
 redirects.push("/galerias /centenario 302");
 await writeFile(path.join(OUT, "_redirects"), redirects.join("\n") + "\n");
-await mkdir(path.join(OUT, "demo-assets"), { recursive: true });
-await cp(path.join(TOOLS, "demo.js"), path.join(OUT, "demo-assets/demo.js"));
 await writeFile(path.join(OUT, "_headers"), "/*\n  X-Robots-Tag: noindex, nofollow\n/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n");
 await writeFile(path.join(OUT, "robots.txt"), "User-agent: *\nDisallow: /\n");
 

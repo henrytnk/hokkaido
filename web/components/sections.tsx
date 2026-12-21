@@ -179,7 +179,7 @@ function Events({ s }: { s: SectionOf<"eventos"> }) {
   const none = s.modo !== "passados" && !s.itens.some((e) => !e.isPast);
   if (s.modo === "passados" && !s.itens.length) return null;
   return (
-    <Frame s={s}>
+    <Frame s={s} wide>
       {none && s.vazio && <p className="mb-10 text-lg">{s.vazio}</p>}
       {s.itens.length > 0 && <EventList events={s.itens} />}
       <MoreLink link={s.link} className={s.itens.length ? "mt-10" : ""} />

@@ -402,7 +402,7 @@ $home = $create( 'page', 'Home', 'inicio', array(
 			'link'          => $link( 'Grupos Hokkaido', '/grupos/' ),
 			'fundo'         => 'gelo',
 		),
-		array( 'acf_fc_layout' => 'eventos', 'titulo' => 'Eventos', 'fundo' => 'neve', 'modo' => 'todos' ),
+		array( 'acf_fc_layout' => 'eventos', 'titulo' => 'Eventos', 'fundo' => 'neve', 'modo' => 'todos', 'quantidade' => 3, 'link' => $link( 'Ver todos os eventos', '/eventos/' ) ),
 		array( 'acf_fc_layout' => 'grupos', 'titulo' => 'Grupos Hokkaido', 'fundo' => 'neve' ),
 		array( 'acf_fc_layout' => 'instagram', 'titulo' => 'Instagram', 'perfil' => '@hokkaido_br', 'posts' => $insta, 'fundo' => 'neve' ),
 	),
@@ -410,6 +410,10 @@ $home = $create( 'page', 'Home', 'inicio', array(
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home );
 
+$events_page = $create( 'page', 'Eventos', 'eventos', array(
+	'mostrar_cabecalho' => 1,
+	'secoes'            => array( array( 'acf_fc_layout' => 'eventos', 'modo' => 'todos', 'fundo' => 'neve' ) ),
+) );
 $groups_page = $create( 'page', 'Grupos Hokkaido', 'grupos', array(
 	'mostrar_cabecalho' => 1,
 	'secoes'            => array( array( 'acf_fc_layout' => 'grupos', 'fundo' => 'neve' ) ),
@@ -453,6 +457,7 @@ $contact = $create( 'page', 'Contato', 'contato', array(
 /* ---------- Page tops: drawings made for this site (sources in content/art) ---------- */
 $art = array();
 foreach ( array(
+	array( 'page', 'eventos', 'festival', 'Barraca de festival e lanternas japonesas', '#FCF4E8', 'luzes' ),
 	array( 'page', 'grupos', 'amigos', 'Shimaenaga, marimos, urso e raposa na neve, sob lanternas', '#EDF5FB', 'neve' ),
 	array( 'page', 'historia', 'navio', 'Navio a vapor no mar, com o sol ao fundo', '#EEF6F9', 'petalas' ),
 	array( 'page', 'centenario', 'tsuru', 'Tsurus de origami coloridos', '#FBF5EE', 'petalas' ),
@@ -500,6 +505,7 @@ foreach ( $groups as $group ) {
 	$short = get_field( 'titulo_cartao', $group );
 	$add( $main, $group, $short ? $short : get_the_title( $group ), $parent );
 }
+$add( $main, $events_page, 'Eventos' );
 $add( $main, $history, 'História da Imigração Japonesa no Brasil' );
 $add( $main, $century, $menu_century );
 $add( $main, $contact, 'Contato' );

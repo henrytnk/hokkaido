@@ -29,8 +29,6 @@ const toPath = (href, from) => {
 
 const rewrite = (text) =>
   text
-    .replaceAll(WORDPRESS, "")
-    .replaceAll(WORDPRESS.replaceAll("/", "\\/"), "")
     // Netlify adds an HTML comment to <head>; React then sees a page that differs from its own and
     // rebuilds it. Removing comments and blank text from <head> before React starts avoids that.
     .replace("</head>", "<script>for(const n of [...document.head.childNodes])(n.nodeType===8||(n.nodeType===3&&!n.data.trim()))&&n.remove()</script></head>");
@@ -53,7 +51,10 @@ async function crawl(p) {
     console.warn(res.status, p);
     return;
   }
+  // Page data must not be edited here (it counts its own length): the site drops the WordPress
+  // address itself while building (STATIC_DEMO in web/lib/wp.ts).
   const html = rewrite(await res.text());
+  if (html.includes(WORDPRESS)) console.warn("WordPress address left in", p);
   pages.set(p, html);
   collect(html);
   for (const m of html.matchAll(/href="([^"]+)"/g)) {

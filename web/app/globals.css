@@ -315,3 +315,8 @@ body:has([data-dark-top])
 dialog::backdrop {
   @apply bg-black/90;
 }
+
+/* Netlify adds a "Powered by Netlify" badge to sites on its free plan. */
+#nl-badge-frame {
+  display: none !important;
+}

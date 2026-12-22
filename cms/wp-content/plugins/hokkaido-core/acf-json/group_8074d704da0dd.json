@@ -147,7 +147,7 @@
             "name": "resumo",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "",
+            "instructions": "Opcional. A data e o horário já aparecem sozinhos, não precisa repetir aqui.",
             "required": 0,
             "conditional_logic": false,
             "wrapper": {
@@ -343,5 +343,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1797211535
+    "modified": 1797941740
 }

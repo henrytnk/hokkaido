@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { day, instagramUser, month, withHeadings } from "@/lib/format";
+import { fullDate, instagramUser, withHeadings } from "@/lib/format";
 import type { Img, Options, Section, SectionOf } from "@/lib/types";
 import { AlbumGrid, EventList, GroupList, PaperGrid } from "./cards";
 import { ContactList, Map } from "./chrome";
@@ -143,10 +143,10 @@ function Hero({ s }: { s: SectionOf<"hero"> }) {
             <Link
               data-intro
               href={e.path}
-              className="group mt-12 flex max-w-md items-baseline gap-5 border-t border-line pt-5"
+              className="group mt-12 flex max-w-md flex-col gap-1 border-t border-line pt-5"
             >
-              <time dateTime={e.start} className="shrink-0 text-muted">
-                {day(e.start)} {month(e.start)}
+              <time dateTime={e.start} className="text-muted">
+                {fullDate(e)}
               </time>
               <span className="font-medium transition-colors duration-300 group-hover:text-accent">
                 {e.title}

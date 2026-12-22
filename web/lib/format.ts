@@ -4,25 +4,43 @@ const date = (iso: string) => new Date(`${iso}T12:00:00Z`);
 const part = (iso: string, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...options }).format(date(iso));
 
-export const day = (iso: string) => part(iso, { day: "numeric" });
-export const month = (iso: string) => part(iso, { month: "long" });
-export const year = (iso: string) => part(iso, { year: "numeric" });
-export const weekday = (iso: string) => part(iso, { weekday: "long" });
+const weekday = (iso: string) => part(iso, { weekday: "long" }).replace("-feira", "");
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
+const long = (iso: string) => part(iso, { day: "numeric", month: "long", year: "numeric" });
+const oneDay = (iso: string) => capital(`${weekday(iso)}, ${long(iso)}`);
+
+/** Every event date on the site: "Domingo, 8 de novembro de 2026" or "Sexta a domingo, 10 a 12 de julho de 2026". */
 export function fullDate(e: EventInfo) {
   if (!e.start) return "";
-  const long = (iso: string) => part(iso, { day: "numeric", month: "long", year: "numeric" });
-  return e.end && e.end !== e.start ? `${long(e.start)} a ${long(e.end)}` : `${weekday(e.start)}, ${long(e.start)}`;
+  if (!e.end || e.end === e.start) return oneDay(e.start);
+  const from =
+    e.start.slice(0, 7) === e.end.slice(0, 7)
+      ? part(e.start, { day: "numeric" })
+      : e.start.slice(0, 4) === e.end.slice(0, 4)
+        ? part(e.start, { day: "numeric", month: "long" })
+        : long(e.start);
+  return capital(`${weekday(e.start)} a ${weekday(e.end)}, ${from} a ${long(e.end)}`);
 }
+
+/** A date typed as 27/06/2026, shown like every other event date. Any other text stays as typed. */
+export const typedDate = (text: string) => {
+  const [, d, m, y] = text.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/) ?? [];
+  const iso = `${y}-${m?.padStart(2, "0")}-${d?.padStart(2, "0")}`;
+  return y && !Number.isNaN(date(iso).getTime()) ? oneDay(iso) : text;
+};
 
 const hour = (time: string) => {
   const [h, m] = time.split(":");
   return `${Number(h)}h${m === "00" ? "" : m}`;
 };
-export function hours(e: EventInfo) {
+function hours(e: EventInfo) {
   if (!e.startTime) return "";
   return e.endTime ? `${hour(e.startTime)} às ${hour(e.endTime)}` : hour(e.startTime);
 }
+
+/** What goes under an event's name: date, hours and the optional note, one per line. */
+export const eventLines = (e: EventInfo) => [fullDate(e), hours(e), e.summary].filter(Boolean).join("\n");
 
 export const hasLink = (link: Link | "" | undefined): link is Link => Boolean(link && link.url);
 

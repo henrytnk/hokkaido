@@ -1,3 +1,4 @@
+import { eventLines } from "@/lib/format";
 import type { AlbumCard, EventCard, GroupCard, PaperCard } from "@/lib/types";
 import { HeadingText } from "./heading-text";
 import { Arrow, Link } from "./link";
@@ -81,11 +82,9 @@ export function EventList({ events }: { events: EventCard[] }) {
                   {e.ja}
                 </p>
               )}
-              {e.summary && (
-                <p className="mt-6 whitespace-pre-line text-muted">
-                  {e.summary}
-                </p>
-              )}
+              <p className="mt-6 whitespace-pre-line text-muted">
+                {eventLines(e)}
+              </p>
             </div>
             <Arrow className="mt-1.5 hidden size-6 sm:block" />
           </Link>

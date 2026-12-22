@@ -146,7 +146,6 @@ $id = $create( 'evento', '32º FESTIVAL DE HOKKAIDO', '32-festival-de-hokkaido',
 	'hora_inicio' => '11:00:00',
 	'hora_fim'    => '15:00:00',
 	'local'       => $assoc . ', Rua Joaquim Távora, 605 - Vila Mariana',
-	'resumo'      => "31 de maio de 2026\n2026年5月31日",
 	'descricao'   => '<p><strong>ENTRADA FRANCA</strong></p><p>HORÁRIO:<br>Das 11h00 às 15h00</p><p>LOCAL:<br>Associação Hokkaido de Cultura e Assistência<br>Rua Joaquim Távora, 605 – Vila Mariana<br>(Próximo ao Metrô Ana Rosa)</p><p>E MAIS...</p><p>- Churrasco<br>- Bingo Beneficente<br>- Atrações</p><p>*Imagens meramente ilustrativas</p>',
 	'destaques'   => array(
 		array( 'nome' => 'Lula na brasa', 'nome_ja' => '焼きイカ' ),
@@ -161,7 +160,6 @@ $id = $create( 'evento', 'TARDE DE BOARD GAMES', 'tarde-de-board-games-2', array
 	'hora_inicio' => '13:30:00',
 	'hora_fim'    => '17:30:00',
 	'local'       => $assoc . ', Rua Joaquim Távora, 605 - Vila Mariana',
-	'resumo'      => "21 DE ABRIL\n13H30 ÀS 17H30",
 	'descricao'   => '<p>E VEM AÍ A 2ª EDIÇÃO DA NOSSA TARDE DE BOARD GAMES</p><p>TRAGA OS SEUS JOGOS FAVORITOS<br>TEREMOS COMES E BEBES</p><p>TAXA: <strong>25 REAIS</strong><br>(PAGAMENTO ATÉ DIA 17/04)</p><p>ISENÇÃO ATÉ 9 ANOS</p><p>PIX: fabiotagini@gmail.com</p><p>ASSOCIAÇÃO HOKKAIDO DE CULTURA E ASSISTÊNCIA<br>RUA JOAQUIM TÁVORA, 605 - VILA MARIANA, SÃO PAULO, SP</p>',
 ) );
 set_post_thumbnail( $id, $games );
@@ -174,7 +172,6 @@ $id   = $create( 'evento', 'WORKSHOP DA CULTURA AINU', 'workshop-da-cultura-ainu
 	'hora_fim'    => '18:00:00',
 	'local'       => 'Associação Hokkaido, Rua Joaquim Távora, 605',
 	'entrada'     => 'R$ 30,00',
-	'resumo'      => "27 de junho (sábado)\nDas 14h às 18h",
 	'descricao'   => '<p>Você conhece a cultura Ainu, povo indígena originário de Hokkaido, no norte do Japão?</p><p>A Associação Hokkaido convida todos para uma tarde especial de imersão cultural, com bate-papo, workshop artístico, dança tradicional Ainu e coffee break!</p><h2>Programação:</h2><ul><li>Bate-papo sobre a cultura Ainu</li><li>Coffee Break</li><li>Workshop de pintura de padrões Ainu em camiseta ou tecido</li><li>Dança tradicional Ainu</li></ul><p>Inscrição: R$ 30,00<br>Vagas limitadas!</p><p>Traga toda sua família e venha conhecer mais sobre essa rica cultura ancestral!</p>',
 ) );
 set_post_thumbnail( $id, $ainu );
@@ -183,7 +180,7 @@ $id = $create( 'evento', '27º FESTIVAL DO JAPÃO', '27-festival-do-japao', arra
 	'data_inicio' => '20260710',
 	'data_fim'    => '20260712',
 	'local'       => 'São Paulo Expo - Rod. dos Imigrantes, 1,5 km - Vila Água Funda',
-	'resumo'      => "10, 11 e 12 de Julho\nEstande 23 da gastronomia",
+	'resumo'      => 'Estande 23 da gastronomia',
 	'descricao'   => '<p>Quer provar a culinária de Hokkaido? Veja nosso cardápio no festival do Japão:</p><h2>Pratos:</h2><ul><li>Iká Importado (Lula) Grelhada: acompanha Gohan com Gergelim, Kimpirá Gobô e Tsukemono</li><li>Nishin Importado (Arenque) Grelhado: acompanha Gohan com Gergelim, Kimpirá Gobô e Tsukemono</li><li>Sanma Importado (Agulhão) Grelhado: acompanha Gohan com Gergelim, Kimpirá Gobô e Tsukemono</li><li>Sashimi de Picanha: acompanha molho de wasabi e kimchi</li><li>Oniguiri: Salmão / Missô / Vegetariano</li></ul><h2>Sobremesas:</h2><ul><li>Choux Cream Melão</li><li>Hokkaido Cookie</li><li>Melon Soda com Sorvete</li></ul><p>10 (sexta-feira): das 11:00 às 21:00<br>11 (sábado): das 09:00 às 21:00<br>12 (domingo): das 09:00 às 18:00</p>',
 ) );
 set_post_thumbnail( $id, $fj );
@@ -193,7 +190,6 @@ $id    = $create( 'evento', 'SCOUT MATSURI 2026', 'scout-matsuri-2026', array(
 	'hora_inicio' => '11:30:00',
 	'hora_fim'    => '15:30:00',
 	'local'       => 'Rua Joaquim Távora, 605 - Vila Mariana',
-	'resumo'      => "18.10.2026\ndas 11:30 às 15:30",
 	'descricao'   => '<p>3ª edição do Scout Matsuri, do Grupo Escoteiro Hokkaido.</p>',
 	'link'        => $link( 'Grupo Escoteiro Hokkaido', '/grupos/escoteiro-hokkaido/' ),
 ) );
@@ -206,7 +202,6 @@ $id     = $create( 'evento', 'TOHOKU HOKKAIDO MATSURI 2026', 'tohoku-hokkaido-ma
 	'hora_fim'    => '16:00:00',
 	'local'       => 'Associação Hokkaido — R. Joaquim Távora, 605, Vila Mariana',
 	'entrada'     => 'Entrada gratuita',
-	'resumo'      => "08 de novembro | Domingo\n11h às 16h",
 	'descricao'   => '<p>Vem aí mais uma edição do Tohoku Hokkaido Matsuri 2026, um domingo para celebrar sabores, tradições e a cultura de Tohoku e Hokkaido em uma experiência cheia de energia e diversão!</p><ul><li>Gastronomia raiz com sabores que você só encontra no matsuri</li><li>Minyo e taiko para sentir a força da música tradicional japonesa</li><li>Danças regionais, competições gastronômicas e atrações para toda a família</li></ul><p>E muito mais para você descobrir e celebrar!</p><p>Chame a família, reúna os amigos e venha viver o norte do Japão sem sair de São Paulo!</p>',
 ) );
 set_post_thumbnail( $id, $tohoku );

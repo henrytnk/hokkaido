@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EntryView } from "@/components/entry";
+import { eventLines } from "@/lib/format";
 import type { EventEntry } from "@/lib/types";
 import { getEntry, getPaths, getSite, SITE_URL } from "@/lib/wp";
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = entry.seo.title || (home ? undefined : entry.title);
   const summary =
     entry.type === "evento"
-      ? entry.summary
+      ? eventLines(entry).replaceAll("\n", ", ")
       : entry.type === "pagina"
         ? entry.fields.introducao
         : "resumo" in entry.fields
@@ -43,7 +44,7 @@ function eventData(e: EventEntry, address: string) {
     "@context": "https://schema.org",
     "@type": "Event",
     name: e.title,
-    description: e.summary,
+    description: eventLines(e).replaceAll("\n", ", "),
     startDate: at(e.start, e.startTime),
     endDate: at(e.end || e.start, e.endTime),
     location: { "@type": "Place", name: e.place || address, address: e.place || address },

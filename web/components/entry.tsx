@@ -1,4 +1,4 @@
-import { contactHref, hasLink } from "@/lib/format";
+import { contactHref, eventLines, hasLink, typedDate } from "@/lib/format";
 import type {
   AlbumEntry,
   Entry,
@@ -140,7 +140,7 @@ function Event({ e }: { e: EventEntry }) {
       <Title
         title={e.title}
         ja={e.fields.titulo_ja}
-        intro={e.summary}
+        intro={eventLines(e)}
         top={e.fields}
         label="Evento"
       />
@@ -277,7 +277,7 @@ function Group({ e }: { e: GroupEntry }) {
             <header className="lg:col-span-4">
               <div className="lg:sticky lg:top-28">
                 <h2 className="text-title text-balance">{event.titulo}</h2>
-                {event.data && <p className="mt-2 text-muted">{event.data}</p>}
+                {event.data && <p className="mt-2 text-muted">{typedDate(event.data)}</p>}
                 {event.texto && <Prose html={event.texto} className="mt-6" />}
               </div>
             </header>
